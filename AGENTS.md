@@ -33,7 +33,7 @@ Read the relevant file before changing that area.
 | Plan phases, completed status and approval gates                         | `docs/implementation-status.md`                                                                                            |
 | Architecture, auth, storage, tenant isolation, server-side integrity     | `docs/technical-architecture.md`                                                                                           |
 | Schema, ledger, receiving transaction, integrity rules                   | `docs/database-schema.md`                                                                                                  |
-| Chosen design direction and design system                                | `docs/design-exploration.md`                                                                                              |
+| Chosen design direction and design system                                | `docs/design-exploration.md`                                                                                               |
 | Research rules, legal boundaries, Zoho caution                           | `docs/competitor-research.md`                                                                                              |
 | Settled and open decisions, including the stack conflict                 | `docs/decisions/`                                                                                                          |
 | Progress, limitations, customer feedback, next-MVP advice                | `docs/implementation-status.md`, `docs/known-limitations.md`, `docs/customer-validation.md`, `docs/mvp-recommendations.md` |

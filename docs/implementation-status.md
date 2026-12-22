@@ -49,16 +49,16 @@ The app is **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
 
 ## How the plan ran
 
-| Phase | Outcome |
-| --- | --- |
-| 0. Repository discovery | Starting repo and conventions inspected. |
-| 1. Product research | Competitor research, personas, requirements and scope baseline; Gate A approved (decisions 0002, 0004). |
-| 2. Design exploration | Three interactive directions; Direction C chosen, revised the same day; Gate B approved (decision 0006). The chosen direction is recorded in `docs/design-exploration.md`. |
-| 3. Architecture | Architecture, schema, RLS, stock ledger and receiving transaction approved; Gate C approved (decision 0007). |
-| 4. Infrastructure | Local Supabase, hosted Supabase project, Vercel stage and CI migration gate set up; Gate D approved (decision 0008). |
-| 5. Implementation | Core slices (shell, auth, products, suppliers, ledger, purchase orders and receiving, dashboard, reports and CSV export) and extension slices (supplier facts, receiving discrepancies, activity log, stocktake, reorder suggestions, multiple suppliers, scanning, CSV import, roles and invites, receipt documents and photos, dictation) built. |
-| 6. Validation | Core journeys walked, tenant isolation and duplicate receiving checked, responsive and error states checked, stage deployment verified. |
-| 7. Customer validation | Not started. |
+| Phase                   | Outcome                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0. Repository discovery | Starting repo and conventions inspected.                                                                                                                                                                                                                                                                                                           |
+| 1. Product research     | Competitor research, personas, requirements and scope baseline; Gate A approved (decisions 0002, 0004).                                                                                                                                                                                                                                            |
+| 2. Design exploration   | Three interactive directions; Direction C chosen, revised the same day; Gate B approved (decision 0006). The chosen direction is recorded in `docs/design-exploration.md`.                                                                                                                                                                         |
+| 3. Architecture         | Architecture, schema, RLS, stock ledger and receiving transaction approved; Gate C approved (decision 0007).                                                                                                                                                                                                                                       |
+| 4. Infrastructure       | Local Supabase, hosted Supabase project, Vercel stage and CI migration gate set up; Gate D approved (decision 0008).                                                                                                                                                                                                                               |
+| 5. Implementation       | Core slices (shell, auth, products, suppliers, ledger, purchase orders and receiving, dashboard, reports and CSV export) and extension slices (supplier facts, receiving discrepancies, activity log, stocktake, reorder suggestions, multiple suppliers, scanning, CSV import, roles and invites, receipt documents and photos, dictation) built. |
+| 6. Validation           | Core journeys walked, tenant isolation and duplicate receiving checked, responsive and error states checked, stage deployment verified.                                                                                                                                                                                                            |
+| 7. Customer validation  | Not started.                                                                                                                                                                                                                                                                                                                                       |
 
 ## Verification
 

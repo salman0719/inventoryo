@@ -2,12 +2,11 @@
 
 - **Date:** 2026-11-21
 - **Status:** Accepted
-- **Context:** `docs/plans/phase-3-architecture.md` sets out the architecture, schema,
-  RLS and tenant isolation, stock ledger, receiving transaction, auth and storage,
-  environments, testing plan and risks, with ten decisions (DC1–DC10) and three open
-  questions. (That Gate C review pack was removed in the 2026-12-22 docs cleanup;
-  its settled content lives in `docs/technical-architecture.md` and
-  `docs/database-schema.md`.) The proposed DDL was applied to PostgreSQL 17.12 in a scratch database
+- **Context:** A Gate C review pack (removed in the 2026-12-22 docs cleanup; its
+  settled content lives in `docs/technical-architecture.md` and
+  `docs/database-schema.md`) set out the architecture, schema, RLS and tenant
+  isolation, stock ledger, receiving transaction, auth and storage, environments,
+  testing plan and risks, with ten decisions (DC1–DC10) and three open questions. The proposed DDL was applied to PostgreSQL 17.12 in a scratch database
   with assertions before review; cross-tenant foreign keys, the one-open-order
   index, the over-receipt constraint, `security_invoker` on the stock view and RLS
   visibility for two members and one non-member all behaved as described.

@@ -1,6 +1,6 @@
-# Inventory pre-MVP prototype
+# inventoryo
 
-A disposable pre-MVP inventory and purchasing product for small-to-medium
+A disposable pre-MVP inventory and purchasing prototype for small-to-medium
 Australian businesses, built to validate demand before investing in a production
 MVP. The code may later be discarded; the learning, workflows, design decisions,
 customer feedback and technical lessons are kept in `docs/`.
@@ -12,58 +12,58 @@ The demo ships two switchable business datasets on one generic inventory engine:
 
 1. Read `AGENTS.md` completely — it carries the binding rules and approval gates.
 2. Read `docs/product-requirements.md` and `docs/implementation-status.md`.
-3. Complete Phase 0 discovery and design exploration before building the product.
-4. Record material choices in `docs/decisions/`.
-5. Do not skip approval gates.
+3. Record material choices in `docs/decisions/`.
+4. Do not skip approval gates.
 
 ## Current state
 
-The repository is a runnable shell: Next.js App Router, Tailwind with role-token
-theming, Postgres via compose, Drizzle schema, Vitest, Playwright and a CI job that
-runs the gates, then smoke and E2E against a started server. It has **no product
-features and no authentication yet**. See `docs/implementation-status.md`.
+Phases 0 to 6 are complete and Gates A to D are approved. The prototype runs on
+`main` and is branded **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
 
-Gates A to D are approved: scope, personas, a design direction, the architecture
-and the hosted infrastructure plan are settled. The hosted database is migrated,
-the application role is provisioned and the stage deployment is live at
-`https://inventory-stage.vercel.app`.
+Built: sign-in, registration with manual approval, a platform-admin panel, three
+roles (owner, staff, viewer) with invite links and a team screen; products,
+categories, multiple suppliers per product, barcode and QR scanning, product
+labels, and CSV/XLSX import; an append-only stock ledger with stock in/out,
+adjustments, stocktake and reorder suggestions; purchase orders with partial and
+full receiving, discrepancies, delivery photos and numbered printable receipts
+with letterhead and print options; dashboard, reports with CSV export, activity
+log and settings.
 
-Phase 5 slice 1 is implemented locally: the Direction C shell, navigation,
-responsive layout and demo business selector, reading the local database. It is
-uncommitted pending a layout review. There is no authentication yet, so no screen
-holds real data.
+Not built: product image upload, password reset, supplier CSV export, global
+search, SSO and custom SMTP for email. Details and open risks are in
+`docs/known-limitations.md`.
+
+A Vercel stage deployment exists at `https://inventory-stage.vercel.app`
+(decision 0008). Hosted migration state is not tracked here; check it before a
+hosted demo. Phase 7 (customer validation) has not started.
 
 ## Stack
 
-Current implementation:
-
 - Next.js 16 App Router, React 19, TypeScript strict, Tailwind 4
-- Postgres 17 (local Supabase), Drizzle schema in `db/schema.ts`
+- Postgres 17 via local Supabase; Drizzle schema in `db/schema.ts`
+- Supabase Auth and Storage
 - npm + Node 22 (`.nvmrc`), Vitest, Playwright
 
-Target stack, decided at Gate A: hybrid Supabase (Postgres, Auth, Storage) with
-Drizzle migrations, plus `shadcn/ui` and Vercel. See
-`docs/decisions/0005-stack-hybrid-supabase.md`; RLS mechanics are ratified at
-Gate C and no hosted resource exists yet.
-
 Keep the architecture simple. Do not introduce Redis, microservices, a separate
-backend service, Docker infrastructure beyond the local database, UploadThing,
-Better Auth, or other services unless a concrete requirement justifies it and the
-user approves.
+backend service, UploadThing, Better Auth or other services unless a concrete
+requirement justifies it and the user approves (decision 0005).
 
 ## Running it
 
 ```bash
 npm install
+npm run db:start      # local Supabase stack (Docker required)
 npm run new:ports     # writes .env.local with free ports (never reuse an existing one)
+npm run db:migrate
+npm run db:seed:auth && npm run db:seed
 npm run dev           # reads PORT from .env.local
 ```
 
 Quality gates: `npm run check`, `npm run test`, `npm run build`,
-`npm run secrets:check`. Database: `npm run db:generate`, `npm run db:migrate`,
-`npm run db:seed:auth && npm run db:seed`. To seed an existing account, use
-`npm run db:seed:account -- --help`; it is a dry run by default and requires an
-exact UUID and confirmation phrase before writing.
+`npm run secrets:check`. Database tests: `npm run test:db`. End-to-end and smoke:
+`npm run smoke`, `npm run test:e2e` against a started server. Seeding an existing
+account uses the guarded CLI `npm run db:seed:account -- --help` (dry run by
+default, exact UUID and confirmation phrase required).
 
 ## Repository documents
 
@@ -74,13 +74,13 @@ exact UUID and confirmation phrase before writing.
 | `docs/product-scope.md`          | Short in/out-of-scope summary                          |
 | `docs/personas.md`               | Hypothesis personas and jobs to be done                |
 | `docs/competitor-research.md`    | Public-source competitor research and constraints      |
-| `docs/design-exploration.md`     | Interactive design exploration requirements            |
+| `docs/design-exploration.md`     | Chosen design direction and design system              |
 | `docs/technical-architecture.md` | Architecture and implementation principles             |
-| `docs/database-schema.md`        | Initial data model guidance                            |
+| `docs/database-schema.md`        | Schema, integrity rules and tenant isolation           |
 | `docs/decisions/`                | Decision log, one file per decision                    |
-| `docs/implementation-status.md`  | Progress and verification tracking                     |
-| `docs/known-limitations.md`      | Prototype limitations and risks                        |
-| `docs/customer-validation.md`    | Demo script and customer interview notes               |
+| `docs/implementation-status.md`  | Current state, completed plan and verification         |
+| `docs/known-limitations.md`      | Open limitations, gaps and risks                       |
+| `docs/customer-validation.md`    | Demo scripts and customer interview notes              |
 | `docs/mvp-recommendations.md`    | Lessons and recommendations for a later production MVP |
 
 ## Definition of success
