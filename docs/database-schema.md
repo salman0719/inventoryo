@@ -1,6 +1,9 @@
-# Initial Database Schema Guidance
+# Database Schema
 
-This is a starting point for architecture discussion, not a final schema. Confirm relationships, constraints, indexes, and RLS policies during Phase 3.
+Current schema as built. The source of truth is `db/schema.ts` and the migrations
+in `db/migrations/`; this document summarises the tables, the rules they enforce
+and the rules the functions enforce. Gate C approved the core design
+(`docs/decisions/0007-gate-c-approval.md`).
 
 ## Core entities
 
@@ -91,13 +94,16 @@ the address before rendering it.
 - business_id
 - category_id
 - name
-- sku
+- sku (unique per business)
+- barcode (nullable; not unique, because pack sizes can share one)
 - description
 - unit_of_measure
 - cost_price
 - selling_price (nullable)
 - reorder_level
-- image_path (nullable)
+- target_stock_level (nullable; reorder suggestions aim for this level, default
+  twice the reorder level)
+- image_path (nullable; no upload screen yet)
 - is_archived
 - created_at
 - updated_at
@@ -155,9 +161,10 @@ The supplier's lead time remains the fallback when a link's value is null.
 The product form requires a default supplier. A link can be removed only when it
 is not the default and the product is not on an open order from that supplier.
 
-### inventory_locations
+### Single stock location
 
-Optional for the first prototype. Add only if the demo needs more than one stock location.
+There is one stock location per business (decision 0007, DC10). No
+`inventory_locations` table exists; `stock_movements.location_id` stays null.
 
 ### stock_movements
 
@@ -293,9 +300,9 @@ members may read. The demo reset removes them with the receipt.
 - document_address, abn, document_email: the printed letterhead; the address is
   also the future Reply-To
 - receipt_footer
-- receipt_show_amounts, receipt_show_signatures (booleans, default true). A
-  toggle for printing the photo appendix is not here yet: it arrives with the
-  appendix itself, so no setting can promise something the document cannot print.
+- receipt_show_amounts, receipt_include_evidence, receipt_show_signatures
+  (booleans, default true). `receipt_show_amounts` hides money for an owner but
+  never reveals it to staff or a viewer.
 
 One row per business (decision D6), created by the settings screen on first save; a
 business without one falls back to the wordmark and the defaults. Owner-only writes.
@@ -313,6 +320,42 @@ or a viewer — that stays the role rule of decision 0018.
 
 A receipt should generate the corresponding stock movement(s) within the same transaction.
 
+### signup_requests and platform_admins
+
+Platform-level tables with no `business_id`. `platform_admins` lists who may review
+registrations; admins are not a tenant role. `signup_requests` holds one row per
+applicant (unique on `user_id`): name, email, requested business name and type,
+`status` (`pending | approved | rejected`), the business created on approval,
+the admin note and who decided. RLS lets an applicant read their own row and insert
+a pending row with no decision columns; only a platform admin may update. Approval
+and rejection go through `private.approve_signup_request` and
+`private.reject_signup_request` (decisions 0012 to 0014, 0022).
+
+### activity_log
+
+Who changed what, append-only: the application role may insert and read, never
+update or delete. Each event carries `business_id`, an action (product, supplier,
+purchase order, receipt, stocktake, import and member/invite events), an entity
+type and id, a short summary and actor fields. It is written in the same
+transaction as the change it records. Invite and member events are owner-visible
+(decisions 0024 and 0035 to 0039).
+
+### stocktake_sessions and stocktake_lines
+
+A counted sheet with a `reference` (`ST-0001`), status (`draft | completed |
+cancelled`), the filter scope and, per line, the expected quantity at creation,
+the counted quantity, and the on-hand and applied delta written at completion.
+Writes go through `private.create_stocktake`, `private.save_stocktake_counts` and
+`private.complete_stocktake`; completing posts one ledger adjustment per product
+whose count differs (`counted - current`). The application role reads only.
+
+### csv_imports
+
+One row per completed CSV/XLSX import (`kind`: `products | suppliers`), holding
+filename, idempotency key, row counts, the created names summary and the
+duplicate lock. Read-only for the application role; `private.import_products` and
+`private.import_suppliers` are the only writers and are owner-only (decision 0028).
+
 ## Integrity requirements
 
 - Use numeric/decimal types for money, not floating-point.
@@ -327,7 +370,8 @@ A receipt should generate the corresponding stock movement(s) within the same tr
 
 ## Stock calculation
 
-Current stock should be derived from the sum of stock movement deltas for a product/location, or maintained as a cache that is transactionally updated and reconcilable.
+Current stock is derived from the sum of stock movement deltas by the
+`product_stock` view (decision 0007, DC2). No cached quantity column exists.
 
 Never let an ordinary product edit silently change stock quantity.
 

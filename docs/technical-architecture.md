@@ -67,11 +67,13 @@ route that must bypass the proxy needs its own check.
 
 Use Supabase Storage rather than introducing UploadThing at this stage.
 
-Potential buckets:
+One private bucket, `attachments`, holds what the app stores today:
 
-- `product-images`: product images, organised by business ID.
-- `supplier-images`: optional supplier logos/images.
-- `attachments`: private purchase-order or invoice attachments if later required.
+- purchase-order and delivery photos: `{business_id}/purchase-orders/{order_id}/{uuid}.{jpg|png|webp}`
+- the business letterhead logo: `{business_id}/branding/logo-{uuid}.{png|webp}`
+
+Product images (`products.image_path`) are not built yet; if added, they get their
+own private bucket and tenant policy.
 
 Guidance:
 
@@ -87,10 +89,10 @@ Guidance:
 
 At minimum:
 
-- Local development.
-- Supabase development project.
-- Vercel preview deployment.
-- Production-like demo deployment only after user approval.
+- Local development on local Supabase (`npm run db:start`; needs Docker).
+- Hosted Supabase project.
+- Vercel stage deployment (`https://inventory-stage.vercel.app`).
+- A public production deployment only after approval.
 
 Use separate environment variables. Never commit secrets. Provide `.env.example`.
 
