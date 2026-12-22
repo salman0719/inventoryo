@@ -111,6 +111,8 @@ review and demo checks.
 
 - Vercel project `inventory-stage`, origin `https://inventory-stage.vercel.app`.
   That origin is `APP_URL` in Vercel and the Supabase Auth Site URL.
+- Moved on 2026-12-22: the Vercel project and origin are now `inventoryo` at
+  `https://inventoryo.vercel.app`. The old domain is disconnected and returns 404. `APP_URL` in Vercel and the Supabase Auth Site URL use the new origin.
 - Verified: `/` returns 200 `text/html` with the tenant shell; Supabase
   `/auth/v1/health` and `/auth/v1/settings` return 200 with the publishable key
   (email provider enabled, signups allowed); no deployment protection.

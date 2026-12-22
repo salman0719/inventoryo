@@ -67,7 +67,7 @@ The app is **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
 - CI (`.github/workflows/ci.yml`) runs migrations, the `app_user` role setup,
   seeds, unit and database tests, build, the performance budget, smoke and
   end-to-end tests against a started server.
-- A Vercel stage deployment exists at `https://inventory-stage.vercel.app`
+- A Vercel stage deployment exists at `https://inventoryo.vercel.app`
   (decision 0008). Hosted migration state is not tracked here; check it before a
   hosted demo.
 - Each feature was verified when it landed by the gates and, where recorded, a

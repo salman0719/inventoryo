@@ -91,7 +91,7 @@ At minimum:
 
 - Local development on local Supabase (`npm run db:start`; needs Docker).
 - Hosted Supabase project.
-- Vercel stage deployment (`https://inventory-stage.vercel.app`).
+- Vercel stage deployment (`https://inventoryo.vercel.app`).
 - A public production deployment only after approval.
 
 Use separate environment variables. Never commit secrets. Provide `.env.example`.
