@@ -1,12 +1,12 @@
 # Implementation Status
 
-Current state of the prototype. Keep this file short and true; the decision
+Current state of the app. Keep this file short and true; the decision
 records in `docs/decisions/` and Git history hold the detail of how it got here.
 Open gaps and risks live in `docs/known-limitations.md`.
 
 ## Overall status
 
-The pre-MVP prototype is built and runs on `main`. Phases 0 to 6 are complete and
+The app is built and runs on `main`. Phases 0 to 6 are complete and
 Gates A to D are approved. Phase 7 (customer validation, `docs/customer-validation.md`)
 has not started.
 
@@ -76,6 +76,6 @@ The app is **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
 
 ## Next step
 
-Customer validation (Phase 7): demo the prototype to one or two potential
+Customer validation (Phase 7): demo the app to one or two potential
 customers and record the sessions in `docs/customer-validation.md` and the
 lessons in `docs/mvp-recommendations.md`.

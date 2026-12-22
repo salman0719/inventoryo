@@ -1,6 +1,6 @@
 # Known Limitations and Risks
 
-Open limitations, gaps and unverified items of the prototype. Resolved items and
+Open limitations, gaps and unverified items of the app. Resolved items and
 dated slice notes were removed on 2026-12-22; Git history holds them. Keep this
 list current and short, with severity, workaround and whether it blocks a demo.
 

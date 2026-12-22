@@ -1,8 +1,8 @@
 -- Slice H2: supplier CSV import.
 --
 -- The product import (`0021`) already creates a supplier when a product row needs
--- one, but only with a name. This adds the standalone supplier run the prototype
--- showed: name, contact, email, phone, address, lead time and notes, matched by
+-- one, but only with a name. This adds the standalone supplier run the import
+-- design showed: name, contact, email, phone, address, lead time and notes, matched by
 -- name, with an explicit "update existing" choice.
 --
 -- Supplier names are how product import resolves its supplier, so this function is

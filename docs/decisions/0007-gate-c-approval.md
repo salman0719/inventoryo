@@ -55,7 +55,7 @@ offered instead of creating a second one.
 Split the item in two. **Export is in the MVP** (Phase 5 item 9): read-only, no new
 validation surface. **Import is deferred to post-MVP**, because it adds duplicate-SKU
 handling, unit parsing, partial failure reporting and a dry-run step — more surface
-than a validation prototype needs. If import is wanted later it gets its own rules
+than the first release needs. If import is wanted later it gets its own rules
 and its own tests.
 
 ## Consequences

@@ -147,8 +147,8 @@ export default async function SettingsPage() {
       <TeamCard members={members} canManage={canManage} invites={invites} />
 
       <p className="max-w-[60ch] text-[12px] text-ink-muted">
-        Type and currency are fixed for this prototype: changing the currency
-        would relabel every stored amount without converting it.
+        Type and currency are fixed: changing the currency would relabel every
+        stored amount without converting it.
       </p>
     </section>
   );

@@ -96,12 +96,12 @@ No guessed passes, no weakened assertions, no lint/type suppressions to make che
 
 Update as work progresses: `docs/decisions/`, `docs/implementation-status.md`,
 `docs/known-limitations.md`, `docs/mvp-recommendations.md`. Capture customer
-feedback in `docs/customer-validation.md`. The prototype code may be disposable;
-the learning and documentation are not.
+feedback in `docs/customer-validation.md`. The code and documentation are both
+kept current and treated as production work.
 
 ## Where things stand
 
 The first assignment (discovery, design directions, then Gate A) is done. Gates
-A to D are approved and the prototype is built. Read
+A to D are approved and the app is built. Read
 `docs/implementation-status.md` for the current state; the next step is customer
 validation (`docs/customer-validation.md`).

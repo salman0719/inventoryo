@@ -2,7 +2,7 @@
 
 This document is intentionally a placeholder until customer validation has happened.
 
-The prototype's code may be discarded. Preserve the learning that should inform a future production MVP.
+The codebase is maintained as production work. Record the learning that should inform the next milestones.
 
 ## Summary
 
@@ -42,7 +42,7 @@ The prototype's code may be discarded. Preserve the learning that should inform 
 
 ## What not to carry forward
 
-- Prototype shortcuts that are not safe for production.
+- Shortcuts that are not safe for production.
 - Unvalidated features.
 - One-off demo data assumptions.
 - Temporary authentication or access shortcuts.
@@ -54,4 +54,4 @@ The prototype's code may be discarded. Preserve the learning that should inform 
 2. Reassess architecture for production scale and support.
 3. Define migration/import needs. Product CSV import is now built (H1); decide whether supplier import and a round-trip export are needed before onboarding real businesses.
 4. Define security, backup, monitoring, and recovery requirements.
-5. Prioritise a production MVP based on evidence, not prototype completeness.
+5. Prioritise the next milestone based on evidence, not feature completeness.

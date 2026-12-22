@@ -10,7 +10,7 @@
 - Vercel
 - GitHub
 
-Keep the architecture simple and suitable for a short-lived validation prototype.
+Keep the architecture simple and maintainable for a small team.
 
 ## Application shape
 
@@ -25,7 +25,7 @@ Do not add a separate API server unless a concrete need emerges. Prefer server a
 
 ## Authentication
 
-Prototype requirements:
+Application requirements:
 
 - Email/password sign-in.
 - Self-service registration, held for manual approval: a registration creates a
@@ -112,7 +112,7 @@ For stock receiving, use a Postgres function/RPC or another transaction-safe ser
 
 ## Observability and operations
 
-For the prototype:
+For the application:
 
 - Useful server logs for errors.
 - Clear UI error messages.

@@ -44,4 +44,4 @@
 - Gate D must approve the Supabase project, the Vercel project and any cost before
   either is created. No hosted resource has been created.
 - `docs/database-schema.md` gains RLS and `business_id` obligations that the
-  prototype schema does not yet implement.
+  initial schema does not yet implement.

@@ -11,9 +11,9 @@
 A new business often starts with a supplier's spreadsheet. Typing a catalogue is
 the slowest part of onboarding, but import is also the easiest place to write
 hundreds of wrong rows. `0007` deferred it because duplicate SKUs, units, partial
-failure and a dry run add more surface than the validation prototype needed.
+failure and a dry run add more surface than the first release needed.
 
-The Slice H prototype explored AI column mapping. That was considered and left
+Slice H explored AI column mapping. That was considered and left
 out: deterministic header and alias matching handles tidy exports, a human maps
 the rest, and every row is validated before any write. No model provider, key or
 per-import request is involved.
@@ -22,8 +22,7 @@ per-import request is involved.
 
 - **DR1 — Deterministic mapping, manual fallback.** Exact header labels and a
   finite alias table (`Trade Price`, `Qty on hand`, `UOM`) are applied
-  automatically and labelled. Anything else is a manual select or Ignore. The
-  prototype's value-shape proposals are not in H1.
+  automatically and labelled. Anything else is a manual select or Ignore. The earlier value-shape proposals are not in H1.
 - **DR2 — The browser parses; the server decides.** Papa Parse reads the file in
   the browser for responsiveness, but only mapped rows are posted. Preview and
   confirm run the same evaluator (`src/lib/import-input.ts`), and
