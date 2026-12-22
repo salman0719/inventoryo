@@ -4,7 +4,7 @@
 
 A straightforward inventory and purchasing tool for small-to-medium Australian businesses that currently rely on spreadsheets, paper, or disconnected systems.
 
-The prototype should validate demand and workflows, not deliver a complete ERP.
+The app focuses on inventory and purchasing workflows; it is not a complete ERP.
 
 ## 2. Initial user types
 
@@ -12,7 +12,7 @@ The prototype should validate demand and workflows, not deliver a complete ERP.
 - Retail shop owner or manager
 - Staff member who records stock movements or receives deliveries
 
-The prototype has three roles: `owner` (everything, including money), `staff` (stock operations and catalogue edits, never money) and `viewer` (read-only, never money). Granular per-permission roles remain out of scope; see `docs/decisions/0018-staff-and-roles.md`.
+The app has three roles: `owner` (everything, including money), `staff` (stock operations and catalogue edits, never money) and `viewer` (read-only, never money). Granular per-permission roles remain out of scope; see `docs/decisions/0018-staff-and-roles.md`.
 
 ## 3. Core navigation
 
@@ -82,7 +82,7 @@ The business selector should be visible and easy to understand. Switching it mus
 - Show outstanding quantities.
 - Update inventory only for quantities actually received.
 - Preserve receiving and status history.
-- Do not implement email delivery or supplier portals in the first prototype unless explicitly approved.
+- Do not implement email delivery or supplier portals in the first release unless explicitly approved.
 
 ### Reports
 
@@ -99,7 +99,7 @@ The business selector should be visible and easy to understand. Switching it mus
 - Basic units/categories configuration if useful.
 - No demo data controls in the interface. Seeding an existing account is an
   operator CLI (`db:seed:account`), not a customer-facing action.
-- No billing/subscription system in this prototype.
+- No billing/subscription system in the app.
 
 ## 5. Demonstration datasets
 

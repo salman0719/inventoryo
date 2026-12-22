@@ -1,9 +1,8 @@
 # inventoryo
 
-A disposable pre-MVP inventory and purchasing prototype for small-to-medium
-Australian businesses, built to validate demand before investing in a production
-MVP. The code may later be discarded; the learning, workflows, design decisions,
-customer feedback and technical lessons are kept in `docs/`.
+An inventory and purchasing application for small-to-medium Australian
+businesses. The learning, workflows, design decisions, customer feedback and
+technical lessons are kept in `docs/`.
 
 The demo ships two switchable business datasets on one generic inventory engine:
 **Demo Cafe** and **Demo Retail**.
@@ -17,7 +16,7 @@ The demo ships two switchable business datasets on one generic inventory engine:
 
 ## Current state
 
-Phases 0 to 6 are complete and Gates A to D are approved. The prototype runs on
+Phases 0 to 6 are complete and Gates A to D are approved. The app runs on
 `main` and is branded **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
 
 Built: sign-in, registration with manual approval, a platform-admin panel, three

@@ -8,7 +8,7 @@
 
 ## Context
 
-The prototype has been called “Stk” in the rail, the phone header, the auth and
+The app has been called “Stk” in the rail, the phone header, the auth and
 invite cards, the admin header, page titles and the error copy, while the package
 was still `saas-shell-starter`. The product name is now **inventoryo**. A brand kit
 was built in the local sandbox with twelve mark concepts on one accent tile, and
