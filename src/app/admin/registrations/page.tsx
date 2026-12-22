@@ -9,7 +9,9 @@ import { formatDay, listRegistrations, waitingLabel } from "@/lib/admin";
 import { parseRegistrationFilter } from "@/lib/admin-input";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Registrations — Admin — Stk" };
+export const metadata: Metadata = {
+  title: "Registrations — Admin — inventoryo",
+};
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

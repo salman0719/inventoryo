@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { signOut } from "@/app/(app)/actions";
+import { BrandLogo } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { isPlatformAdmin } from "@/lib/admin";
 import { listBusinesses } from "@/lib/businesses";
@@ -33,8 +34,8 @@ export default async function AdminLayout({
     <div className="min-h-dvh bg-surface text-ink">
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 min-[600px]:px-5">
-          <Link href="/admin" className="flex items-baseline gap-2">
-            <span className="text-[15px] font-bold tracking-tight">Stk</span>
+          <Link href="/admin" className="flex items-center gap-2">
+            <BrandLogo tile={20} className="text-[15px]" />
             <span className="text-label uppercase text-ink-muted">Admin</span>
           </Link>
 

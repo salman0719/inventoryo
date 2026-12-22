@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BrandLogo } from "@/components/brand";
 
 /**
  * The centred card every state of an invite link shares.
@@ -10,11 +11,8 @@ export function InviteShell({ children }: { children: ReactNode }) {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-panel px-4 py-10">
       <div className="w-full max-w-[420px]">
-        <div className="mb-3 flex items-baseline gap-2">
-          <span className="text-[17px] font-bold tracking-tight">Stk</span>
-          <span className="text-[11px] uppercase tracking-[0.07em] text-ink-muted">
-            Inventory
-          </span>
+        <div className="mb-3">
+          <BrandLogo tile={24} className="text-[17px]" />
         </div>
 
         <div className="rounded border border-line bg-surface p-5">

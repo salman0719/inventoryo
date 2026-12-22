@@ -14,7 +14,7 @@ import { getSessionUser } from "@/lib/session";
 import { AcceptInviteForm } from "./accept-form";
 
 export const metadata: Metadata = {
-  title: "Invitation — Stk",
+  title: "Invitation — inventoryo",
   robots: { index: false, follow: false },
 };
 

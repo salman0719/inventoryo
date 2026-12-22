@@ -15,8 +15,8 @@ export default function NotFound() {
         Page not found
       </h1>
       <p className="text-[13px] text-ink-muted">
-        This address does not match a screen in Stk. Check the link, or start
-        again from the dashboard.
+        This address does not match a screen in inventoryo. Check the link, or
+        start again from the dashboard.
       </p>
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
         <PendingLink

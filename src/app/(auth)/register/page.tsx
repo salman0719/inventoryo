@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BrandLogo } from "@/components/brand";
 import { PageHeader } from "@/components/page-header";
 import { joinPath } from "@/lib/invite-input";
 import { RegisterForm } from "./register-form";
 
-export const metadata: Metadata = { title: "Create an account — Stk" };
+export const metadata: Metadata = { title: "Create an account — inventoryo" };
 
 /**
  * Business registration, and nothing else.
@@ -27,11 +28,8 @@ export default async function RegisterPage({
   return (
     <main className="flex min-h-dvh items-center justify-center bg-panel px-4 py-10">
       <div className="w-full max-w-[420px]">
-        <div className="mb-3 flex items-baseline gap-2">
-          <span className="text-[17px] font-bold tracking-tight">Stk</span>
-          <span className="text-[11px] uppercase tracking-[0.07em] text-ink-muted">
-            Inventory
-          </span>
+        <div className="mb-3">
+          <BrandLogo tile={24} className="text-[17px]" />
         </div>
         <div className="rounded border border-line bg-surface p-5">
           <div className="flex flex-col gap-4">

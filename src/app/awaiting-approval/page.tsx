@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/(app)/actions";
+import { BrandLogo } from "@/components/brand";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { isPlatformAdmin } from "@/lib/admin";
 import { getSessionUser } from "@/lib/session";
 import { getSignupRequest } from "@/lib/signup";
 
-export const metadata: Metadata = { title: "Awaiting approval — Stk" };
+export const metadata: Metadata = { title: "Awaiting approval — inventoryo" };
 
 /**
  * The screen a signed-in account sees before a business exists for it.
@@ -31,11 +32,8 @@ export default async function AwaitingApprovalPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-panel px-4 py-10">
       <div className="w-full max-w-[460px]">
-        <div className="mb-3 flex items-baseline gap-2">
-          <span className="text-[17px] font-bold tracking-tight">Stk</span>
-          <span className="text-[11px] uppercase tracking-[0.07em] text-ink-muted">
-            Inventory
-          </span>
+        <div className="mb-3">
+          <BrandLogo tile={24} className="text-[17px]" />
         </div>
 
         <div className="rounded border border-line bg-surface p-5">
