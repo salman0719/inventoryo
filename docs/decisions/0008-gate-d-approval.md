@@ -2,10 +2,10 @@
 
 - **Date:** 2026-11-21
 - **Status:** Accepted
-- **Context:** `docs/plans/phase-4-gate-d-checklist.md` lists what would be created,
-  verified prices (Supabase and Vercel, checked 21 November 2026), the credential
-  split that keeps RLS enforceable hosted, environment variable placement, the
-  sequence and rollback. No hosted resource existed at the time of approval.
+- **Context:** A Gate D checklist (removed in the 2026-12-22 docs cleanup) listed
+  what would be created, verified prices (Supabase and Vercel, checked 21 November
+  2026), the credential split that keeps RLS enforceable hosted, environment
+  variable placement, the sequence and rollback. No hosted resource existed at the time of approval.
 - **Decision:** Approve DD1–DD8 as recommended.
 - **Approved by:** Project owner, 2026-11-21.
 

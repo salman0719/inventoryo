@@ -1,4 +1,4 @@
--- Gate C tenant isolation: docs/plans/phase-3-architecture.md §4.
+-- Gate C tenant isolation: docs/decisions/0007-gate-c-approval.md.
 --
 -- Two things this migration deliberately does not do:
 -- * it does not create the auth schema or its users — Supabase owns those, and

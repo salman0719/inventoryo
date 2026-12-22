@@ -5,7 +5,9 @@
 - **Context:** `docs/plans/phase-3-architecture.md` sets out the architecture, schema,
   RLS and tenant isolation, stock ledger, receiving transaction, auth and storage,
   environments, testing plan and risks, with ten decisions (DC1–DC10) and three open
-  questions. The proposed DDL was applied to PostgreSQL 17.12 in a scratch database
+  questions. (That Gate C review pack was removed in the 2026-12-22 docs cleanup;
+  its settled content lives in `docs/technical-architecture.md` and
+  `docs/database-schema.md`.) The proposed DDL was applied to PostgreSQL 17.12 in a scratch database
   with assertions before review; cross-tenant foreign keys, the one-open-order
   index, the over-receipt constraint, `security_invoker` on the stock view and RLS
   visibility for two members and one non-member all behaved as described.
@@ -59,9 +61,9 @@ and its own tests.
 
 ## Consequences
 
-- `docs/plans/phase-3-architecture.md` is now the implementation contract. Changing
-  the schema, the ledger rules or the receiving transaction requires a new decision
-  record or a dated addendum to it, not a silent edit.
+- The approved schema, ledger rules and receiving transaction are the implementation
+  contract (`docs/technical-architecture.md`, `docs/database-schema.md`). Changing
+  them requires a new decision record, not a silent edit.
 - Phase 4 is next: install `drizzle-kit` with a real config, replace the migration
   and seed stubs, make the CI migration step fail when it applies nothing, then
   prepare the Supabase and Vercel projects. Every hosted action waits for Gate D.

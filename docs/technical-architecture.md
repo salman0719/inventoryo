@@ -42,8 +42,7 @@ Prototype requirements:
 
 Do not implement social sign-in, MFA, granular permissions, emailed invitations, or enterprise SSO initially. The three tenant roles (owner, staff, viewer) and attaching a person from the platform-admin panel are built; see `docs/decisions/0018-staff-and-roles.md`.
 Google OAuth is the first social option if one is asked for; SAML SSO needs a paid
-Supabase plan and per-customer configuration. Both are assessed in
-`docs/plans/registration-and-admin.md` §6.
+Supabase plan and per-customer configuration. Both are deferred (decision 0012, D8).
 
 Do not create a custom authentication system. Do not add Better Auth alongside Supabase Auth.
 
