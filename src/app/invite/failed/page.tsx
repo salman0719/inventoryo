@@ -8,7 +8,7 @@ import {
 import { getSessionUser } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "Invitation — Stk",
+  title: "Invitation — inventoryo",
   robots: { index: false, follow: false },
 };
 

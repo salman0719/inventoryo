@@ -6,6 +6,7 @@ import { isPlatformAdmin } from "@/lib/admin";
 import { getActiveBusiness } from "@/lib/businesses";
 import { PAGE_CONTENT_ID } from "@/lib/nav";
 import { getSessionUser } from "@/lib/session";
+import { BrandLogo } from "@/components/brand";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { AppNav } from "./app-nav";
 import { ScanIcon } from "./scan-icon";
@@ -31,10 +32,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               gone, so it moves into the header and stays the home link. */}
           <Link
             href="/"
-            aria-label="Stk home"
-            className="inline-flex min-h-[44px] items-center text-[14px] font-bold tracking-tight text-ink min-[600px]:hidden"
+            aria-label="inventoryo home"
+            className="inline-flex min-h-[44px] items-center min-[600px]:hidden"
           >
-            Stk
+            <BrandLogo tile={24} className="text-[17px]" />
           </Link>
           <Suspense
             fallback={

@@ -7,7 +7,7 @@ import { formatDay, listBusinesses, type BusinessSummary } from "@/lib/admin";
 import { parseAdminSearch } from "@/lib/admin-input";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Businesses — Admin — Stk" };
+export const metadata: Metadata = { title: "Businesses — Admin — inventoryo" };
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

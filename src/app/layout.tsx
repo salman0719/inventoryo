@@ -26,7 +26,10 @@ const jetbrainsMono = localFont({
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
-export const metadata: Metadata = { title: "Stk — inventory" };
+export const metadata: Metadata = {
+  title: "inventoryo — inventory",
+  manifest: "/manifest.webmanifest",
+};
 
 /**
  * Document shell only. The application chrome lives in `(app)/layout.tsx`, so the

@@ -50,6 +50,9 @@
   50px of tab width, "Products" has to shrink, and a brand is not a destination.
 - The repository has no image mark; the wordmark is the logo. A real mark takes the
   same slot at the same height.
+- **Amended by 0026 (2026-12-22):** the app is inventoryo. The rail's top slot is
+  now the 32 px Restock mark tile, and the phone header carries the tile and
+  wordmark lockup as the home link.
 
 ## DC4 — The More sheet is a real dialog
 

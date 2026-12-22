@@ -24,6 +24,21 @@ Keep this file current. Do not report a task as complete until it has been verif
   (public, no deployment protection; serves `main` at `fca2d18`, with the hosted
   Supabase database seeded through `db:seed:hosted` and migrated through `0024` —
   25 tracked)
+- Brand applied, 2026-12-22, branch `feat/inventoryo-brand` (off `main` at
+  `9682887`): the app is **inventoryo** and uses the Restock mark (Option K),
+  per `docs/decisions/0026-inventoryo-brand.md`. Package renamed from
+  `saas-shell-starter`; rail carries the 32 px tile and the phone header, auth,
+  invite and awaiting cards carry the tile + wordmark lockup through
+  `src/components/brand.tsx`; admin header carries the lockup with its label;
+  page titles, error and not-found copy, home labels and the manifest read
+  inventoryo. Icons: `src/app/favicon.ico`, `src/app/icon.svg`,
+  `src/app/apple-icon.png`, `public/icons/*` and `public/manifest.webmanifest`
+  (manifest excluded from the proxy matcher). Gates: check 0, test 424/424 in 59
+  files, build 0, secrets 0. Seen in the browser: `/sign-in` at 1280 and 390 px
+  shows the lockup, title “Sign in — inventoryo”, manifest and icon links in the
+  head, and all icon/manifest URLs answer 200 without a redirect (manifest not
+  bounced to sign-in). Not seen: signed-in screens (rail tile, phone header, admin
+  header), because local Supabase was not running (Docker daemon off).
 - Staff and roles, 2026-12-03: `docs/decisions/0018-staff-and-roles.md` accepts a
   three-role model — owner, staff, viewer — with money owner-only, staff operating
   stock and editing the catalogue without prices, and viewers read-only. People are

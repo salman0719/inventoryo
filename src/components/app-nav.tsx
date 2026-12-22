@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { BrandMark } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { NavPending } from "./nav-pending";
 import { useModalSheet } from "./use-modal-sheet";
@@ -216,10 +217,10 @@ export function AppNav() {
       >
         <Link
           href="/"
-          className="relative flex h-[52px] shrink-0 items-center justify-center text-[15px] font-bold tracking-tight text-surface"
-          aria-label="Stk home"
+          className="relative flex h-[52px] shrink-0 items-center justify-center"
+          aria-label="inventoryo home"
         >
-          Stk
+          <BrandMark size={32} />
           <NavPending />
         </Link>
         <nav aria-label="Primary" className="flex flex-1 flex-col gap-0.5 py-2">
