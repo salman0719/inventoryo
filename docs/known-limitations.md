@@ -327,7 +327,7 @@ it is still invisible until the access token expires, for the same JWKS reason.
 | The More sheet is modal in jsdom only, not seen on a real phone                   | low      | `tests/unit/app-nav.test.ts` covers `inert` on the page and nav, the scroll lock and focus return; no device run yet             | No           | Verified in jsdom 2026-11-23              |
 | `env(safe-area-inset-bottom)` was measured with an inset of 0 on desktop Chromium | medium   | The bar and the sheet both pad for the inset, but the non-zero case has not been seen on an iOS device                           | No           | Unverified on a real phone                |
 | The Stock tab links to `/inventory` while its screen reader name is “Inventory”   | low      | Visible label and page title differ by one word; both are clear in context                                                       | No           | By design, revisit if it confuses testing |
-| The wordmark is text, because the repository has no image mark                    | low      | “Stk” in the header at 44px; a real mark takes the same slot at the same height                                                  | No           | By design                                 |
+| The in-app wordmark is live text, not the outlined path of the brand kit          | low      | Geist is self-hosted through `next/font`, so it loads with the page; exported lockups use outlines (0026)                        | No           | By design (0026)                          |
 
 ## Registration and approval — 2026-11-24
 
