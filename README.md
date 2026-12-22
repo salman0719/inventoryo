@@ -11,7 +11,7 @@ The demo ships two switchable business datasets on one generic inventory engine:
 ## Start here
 
 1. Read `AGENTS.md` completely — it carries the binding rules and approval gates.
-2. Read `docs/product-requirements.md` and `docs/plans/roadmap.md`.
+2. Read `docs/product-requirements.md` and `docs/implementation-status.md`.
 3. Complete Phase 0 discovery and design exploration before building the product.
 4. Record material choices in `docs/decisions/`.
 5. Do not skip approval gates.
@@ -73,7 +73,6 @@ exact UUID and confirmation phrase before writing.
 | `docs/product-requirements.md`   | Product vision, scope, workflows, exclusions           |
 | `docs/product-scope.md`          | Short in/out-of-scope summary                          |
 | `docs/personas.md`               | Hypothesis personas and jobs to be done                |
-| `docs/plans/roadmap.md`          | Staged execution plan and approval gates               |
 | `docs/competitor-research.md`    | Public-source competitor research and constraints      |
 | `docs/design-exploration.md`     | Interactive design exploration requirements            |
 | `docs/technical-architecture.md` | Architecture and implementation principles             |
