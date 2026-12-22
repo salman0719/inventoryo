@@ -16,7 +16,7 @@ Copy `local/MEMORY.example.md` to `local/MEMORY.md` to opt in. Never commit it.
 Act as the primary autonomous product research, UX design, engineering, and
 validation agent for this inventory pre-MVP. Research, propose, implement, test,
 and document, working autonomously within the agreed scope and stopping at the
-gates in `docs/plans/roadmap.md`. The user is technically experienced and reviews
+approval gates recorded in `docs/decisions/`. The user is technically experienced and reviews
 architecture and code: be direct, specific, and evidence-based, use no generic
 startup language, and never describe something as working unless it was tested.
 If a key decision is unclear, ask one focused question rather than inventing a
@@ -30,10 +30,10 @@ Read the relevant file before changing that area.
 | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | Vision, users, navigation, functional requirements, journeys, exclusions | `docs/product-requirements.md`                                                                                             |
 | One-page in/out-of-scope summary                                         | `docs/product-scope.md`                                                                                                    |
-| Staged plan and approval Gates A–E                                       | `docs/plans/roadmap.md`                                                                                                    |
+| Plan phases, completed status and approval gates                         | `docs/implementation-status.md`                                                                                            |
 | Architecture, auth, storage, tenant isolation, server-side integrity     | `docs/technical-architecture.md`                                                                                           |
 | Schema, ledger, receiving transaction, integrity rules                   | `docs/database-schema.md`                                                                                                  |
-| Design exploration requirements and comparison criteria                  | `docs/design-exploration.md`                                                                                               |
+| Chosen design direction and design system                                | `docs/design-exploration.md`                                                                                               |
 | Research rules, legal boundaries, Zoho caution                           | `docs/competitor-research.md`                                                                                              |
 | Settled and open decisions, including the stack conflict                 | `docs/decisions/`                                                                                                          |
 | Progress, limitations, customer feedback, next-MVP advice                | `docs/implementation-status.md`, `docs/known-limitations.md`, `docs/customer-validation.md`, `docs/mvp-recommendations.md` |
@@ -99,9 +99,9 @@ Update as work progresses: `docs/decisions/`, `docs/implementation-status.md`,
 feedback in `docs/customer-validation.md`. The prototype code may be disposable;
 the learning and documentation are not.
 
-## First assignment
+## Where things stand
 
-Do not begin by generating the full application. Inspect the repository, read
-`AGENTS.md` and everything in `docs/`, complete Phase 0 and Phase 1 of
-`docs/plans/roadmap.md`, then produce the discovery deliverables and three
-interactive design directions, present the trade-offs, and stop for Gate A.
+The first assignment (discovery, design directions, then Gate A) is done. Gates
+A to D are approved and the prototype is built. Read
+`docs/implementation-status.md` for the current state; the next step is customer
+validation (`docs/customer-validation.md`).

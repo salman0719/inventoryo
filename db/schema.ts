@@ -16,8 +16,8 @@ import {
 } from "drizzle-orm/pg-core";
 
 /**
- * Approved at Gate C: docs/plans/phase-3-architecture.md and
- * docs/decisions/0007-gate-c-approval.md.
+ * Approved at Gate C: docs/decisions/0007-gate-c-approval.md, summarised in
+ * docs/database-schema.md and docs/technical-architecture.md.
  *
  * Rules encoded here, not in the application:
  * - every business-owned row carries business_id, and parent references are

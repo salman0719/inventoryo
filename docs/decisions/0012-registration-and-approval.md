@@ -38,8 +38,8 @@
 
 - **DR6 — No service-role key for the admin panel.**
   Each panel question becomes a narrowly shaped SECURITY DEFINER function that checks
-  the admin list. The prototype is `local/prototypes/registration/registration.html`;
-  the phases are in `docs/plans/registration-and-admin.md` §5.
+  the admin list. The admin routes are under `src/app/admin/`; decisions 0013 and
+  0014 record the attach-or-create and confirm-address behaviour added after this.
 
 - **DR7 — Confirmation accepts both link shapes.**
   `/auth/confirm` handles a PKCE `code` and a `token_hash` + `type`, so the default

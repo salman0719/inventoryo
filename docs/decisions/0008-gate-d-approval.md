@@ -2,10 +2,10 @@
 
 - **Date:** 2026-11-21
 - **Status:** Accepted
-- **Context:** `docs/plans/phase-4-gate-d-checklist.md` lists what would be created,
-  verified prices (Supabase and Vercel, checked 21 November 2026), the credential
-  split that keeps RLS enforceable hosted, environment variable placement, the
-  sequence and rollback. No hosted resource existed at the time of approval.
+- **Context:** A Gate D checklist (removed in the 2026-12-22 docs cleanup) listed
+  what would be created, verified prices (Supabase and Vercel, checked 21 November
+  2026), the credential split that keeps RLS enforceable hosted, environment
+  variable placement, the sequence and rollback. No hosted resource existed at the time of approval.
 - **Decision:** Approve DD1–DD8 as recommended.
 - **Approved by:** Project owner, 2026-11-21.
 
@@ -111,6 +111,8 @@ review and demo checks.
 
 - Vercel project `inventory-stage`, origin `https://inventory-stage.vercel.app`.
   That origin is `APP_URL` in Vercel and the Supabase Auth Site URL.
+- Moved on 2026-12-22: the Vercel project and origin are now `inventoryo` at
+  `https://inventoryo.vercel.app`. The old domain is disconnected and returns 404. `APP_URL` in Vercel and the Supabase Auth Site URL use the new origin.
 - Verified: `/` returns 200 `text/html` with the tenant shell; Supabase
   `/auth/v1/health` and `/auth/v1/settings` return 200 with the publishable key
   (email provider enabled, signups allowed); no deployment protection.

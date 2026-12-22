@@ -42,8 +42,7 @@ Prototype requirements:
 
 Do not implement social sign-in, MFA, granular permissions, emailed invitations, or enterprise SSO initially. The three tenant roles (owner, staff, viewer) and attaching a person from the platform-admin panel are built; see `docs/decisions/0018-staff-and-roles.md`.
 Google OAuth is the first social option if one is asked for; SAML SSO needs a paid
-Supabase plan and per-customer configuration. Both are assessed in
-`docs/plans/registration-and-admin.md` §6.
+Supabase plan and per-customer configuration. Both are deferred (decision 0012, D8).
 
 Do not create a custom authentication system. Do not add Better Auth alongside Supabase Auth.
 
@@ -68,11 +67,13 @@ route that must bypass the proxy needs its own check.
 
 Use Supabase Storage rather than introducing UploadThing at this stage.
 
-Potential buckets:
+One private bucket, `attachments`, holds what the app stores today:
 
-- `product-images`: product images, organised by business ID.
-- `supplier-images`: optional supplier logos/images.
-- `attachments`: private purchase-order or invoice attachments if later required.
+- purchase-order and delivery photos: `{business_id}/purchase-orders/{order_id}/{uuid}.{jpg|png|webp}`
+- the business letterhead logo: `{business_id}/branding/logo-{uuid}.{png|webp}`
+
+Product images (`products.image_path`) are not built yet; if added, they get their
+own private bucket and tenant policy.
 
 Guidance:
 
@@ -88,10 +89,10 @@ Guidance:
 
 At minimum:
 
-- Local development.
-- Supabase development project.
-- Vercel preview deployment.
-- Production-like demo deployment only after user approval.
+- Local development on local Supabase (`npm run db:start`; needs Docker).
+- Hosted Supabase project.
+- Vercel stage deployment (`https://inventoryo.vercel.app`).
+- A public production deployment only after approval.
 
 Use separate environment variables. Never commit secrets. Provide `.env.example`.
 
