@@ -8,8 +8,9 @@ import { DEMO_COOKIE, demoTokenSchema } from "@/lib/demo-input";
  * A live token sets an httpOnly cookie holding the token and sends the browser
  * to the dashboard; the proxy resolves that cookie as the demo account's
  * identity on every later request. An invalid or expired token goes to the
- * plain expired page. The cookie expires with the link, and the proxy re-checks
- * expiry in the database on every request, so a copied cookie cannot outlive it.
+ * plain expired page. The cookie expires with the link unless the link never
+ * expires, in which case it is a session cookie. The proxy re-checks expiry in
+ * the database on every request, so a copied cookie cannot outlive the link.
  */
 export async function GET(
   request: NextRequest,
@@ -35,7 +36,7 @@ export async function GET(
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    expires: new Date(session.expiresAt),
+    ...(session.expiresAt ? { expires: new Date(session.expiresAt) } : {}),
   });
   return response;
 }

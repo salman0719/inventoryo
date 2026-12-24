@@ -9,6 +9,7 @@ import {
   demoAccountRefSchema,
   demoCreateSchema,
   demoPath,
+  parseDemoExpiryInput,
   type DemoErrorCode,
 } from "@/lib/demo-input";
 import {
@@ -31,13 +32,15 @@ export type DemoCreateState = {
   error?: string;
   url?: string;
   businessName?: string;
-  expiresAt?: string;
+  /** Null when the link never expires. */
+  expiresAt?: string | null;
 };
 
 export type DemoTokenState = {
   error?: string;
   url?: string;
-  expiresAt?: string;
+  /** Null when the link never expires. */
+  expiresAt?: string | null;
 };
 
 const DEMO_ERROR_COPY: Record<DemoErrorCode, string> = {
@@ -92,14 +95,25 @@ export async function createDemoAccountAction(
     };
   }
 
-  const result = await createDemoAccount(user.id, parsed.data);
+  const expiry = parseDemoExpiryInput(
+    formData.get("expiresAt"),
+    new Date(),
+    formData.get("neverExpires"),
+  );
+  if (!expiry.ok) return { error: expiry.message };
+
+  const result = await createDemoAccount(
+    user.id,
+    parsed.data,
+    expiry.expiresAt,
+  );
   if (!result.ok) return { error: DEMO_ERROR_COPY[result.reason] };
 
   revalidateDemoPaths();
   return {
     url: await linkUrl(result.token),
     businessName: result.account.businessName,
-    expiresAt: result.expiresAt.toISOString(),
+    expiresAt: result.expiresAt ? result.expiresAt.toISOString() : null,
   };
 }
 
@@ -113,13 +127,24 @@ export async function createDemoTokenAction(
   });
   if (!parsed.success) return { error: DEMO_ERROR_COPY.invalid };
 
-  const result = await createDemoToken(user.id, parsed.data.accountId);
+  const expiry = parseDemoExpiryInput(
+    formData.get("expiresAt"),
+    new Date(),
+    formData.get("neverExpires"),
+  );
+  if (!expiry.ok) return { error: expiry.message };
+
+  const result = await createDemoToken(
+    user.id,
+    parsed.data.accountId,
+    expiry.expiresAt,
+  );
   if (!result.ok) return { error: DEMO_ERROR_COPY[result.reason] };
 
   revalidateDemoPaths();
   return {
     url: await linkUrl(result.token),
-    expiresAt: result.expiresAt.toISOString(),
+    expiresAt: result.expiresAt ? result.expiresAt.toISOString() : null,
   };
 }
 

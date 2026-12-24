@@ -25,7 +25,8 @@ function single(params: SearchParams, key: string): string {
 
 /**
  * Demo accounts: a business with the bundled demo data that opens through a
- * one-day token link instead of a sign-in (decision 0027).
+ * token link with a chosen expiry, or no expiry, instead of a sign-in (decision
+ * 0027).
  *
  * The page lists what exists and when each link ends, never a token: only the
  * hash is stored, so a link is shown once, when it is made or replaced. Deleting
@@ -60,9 +61,11 @@ export default async function DemoAccountsPage({
 
       <p className="max-w-[80ch] text-[11.5px] text-ink-faint">
         A demo account opens a pre-filled business through a private link
-        instead of a sign-in. A link works for one day. The account stays until
-        you delete it, so you can make a new link later without recreating the
-        data.
+        instead of a sign-in. A link expires after 24 hours unless you set the
+        time, up to 30 days, or tick Never expires. A link that never expires
+        stays live until you replace it or delete the account. The account stays
+        until you delete it, so you can make a new link later without recreating
+        the data.
       </p>
 
       {done === "deleted" ? (

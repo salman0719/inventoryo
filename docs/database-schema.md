@@ -338,14 +338,14 @@ the one business the demo account owns) for admin-created demo accounts
 (decision 0027): `user_id` (PK, the inert `auth.users` row), `business_id`
 (unique), `dataset` (`cafe | retail`), `created_by`, `created_at`, and the single
 current link: `token_hash` (SHA-256, unique when present), `token_created_at`,
-`token_expires_at` (at most one day after creation), `token_created_by`. RLS is
+`token_expires_at` (a chosen time in the future, at most 30 days after creation, or null for a link that never expires; `0046`, `0047`), `token_created_by`. RLS is
 enabled with no policies and no grants; the functions are the only path.
 `private.create_demo_account`, `create_demo_token`, `list_demo_accounts` and
 `delete_demo_account` are platform-admin guarded; `delete_demo_account` removes
 only listed demo accounts and deletes the business rows, business and auth user
 in one transaction. `private.demo_access_session(token_hash)` is granted to
-`app_user` alone and returns an active demo identity only while the link is
-live. `private.seed_demo_payload` is the shared insert helper behind
+`app_user` alone and returns an active demo identity while the link is live,
+including a link with no expiry (`token_expires_at` null). `private.seed_demo_payload` is the shared insert helper behind
 `reset_demo_business` and demo account creation.
 
 ### activity_log

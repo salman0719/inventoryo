@@ -79,10 +79,10 @@ export type DemoCreateResult =
         businessName: string;
         email: string;
         dataset: DemoDataset;
-        expiresAt: string;
+        expiresAt: string | null;
       };
       token: string;
-      expiresAt: Date;
+      expiresAt: Date | null;
     }
   | { ok: false; reason: DemoErrorCode };
 
@@ -92,15 +92,15 @@ type CreatedRow = {
   businessName: string;
   email: string;
   dataset: string;
-  expiresAt: string;
+  expiresAt: string | null;
 };
 
 export async function createDemoAccount(
   userId: string,
   input: DemoCreateInput,
+  expiresAt: Date | null = demoExpiry(),
 ): Promise<DemoCreateResult> {
   const token = newDemoToken();
-  const expiresAt = demoExpiry();
   const payload = buildResetPayload(input.dataset);
 
   try {
@@ -134,15 +134,15 @@ export async function createDemoAccount(
 }
 
 export type DemoTokenResult =
-  | { ok: true; token: string; expiresAt: Date }
+  | { ok: true; token: string; expiresAt: Date | null }
   | { ok: false; reason: DemoErrorCode };
 
 export async function createDemoToken(
   userId: string,
   demoUserId: string,
+  expiresAt: Date | null = demoExpiry(),
 ): Promise<DemoTokenResult> {
   const token = newDemoToken();
-  const expiresAt = demoExpiry();
 
   try {
     await withTenant(userId, (client) =>

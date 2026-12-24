@@ -7,8 +7,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The one screen a dead demo link reaches: expired after a day, replaced by a
- * newer link, or never issued. The account may still exist; only the link ended.
+ * The one screen a dead demo link reaches: expired, replaced by a newer link,
+ * or never issued. The account may still exist; only the link ended.
  */
 export default function DemoExpiredPage() {
   return (
@@ -22,9 +22,9 @@ export default function DemoExpiredPage() {
             This demo link is no longer valid
           </h1>
           <p className="mt-2 text-[12px] text-ink-muted">
-            Demo links work for one day. Ask the person who sent it to make a
-            new link. If they deleted the demo account, there is nothing left to
-            open.
+            Demo links end after the time chosen when they were made. Ask the
+            person who sent it to make a new link. If they deleted the demo
+            account, there is nothing left to open.
           </p>
         </div>
       </div>

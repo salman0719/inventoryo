@@ -14,7 +14,8 @@ export type DemoSession =
       status: "active";
       userId: string;
       email: string | null;
-      expiresAt: string;
+      /** Null when the link never expires. */
+      expiresAt: string | null;
     }
   | { status: "expired"; expiresAt: string | null }
   | { status: "invalid" };
@@ -23,7 +24,7 @@ type SessionRow = {
   status?: string;
   userId?: string;
   email?: string | null;
-  expiresAt?: string;
+  expiresAt?: string | null;
 };
 
 export async function getDemoSession(token: string): Promise<DemoSession> {
@@ -43,7 +44,7 @@ export async function getDemoSession(token: string): Promise<DemoSession> {
       status: "active",
       userId: row.userId,
       email: row.email ?? null,
-      expiresAt: typeof row.expiresAt === "string" ? row.expiresAt : "",
+      expiresAt: typeof row.expiresAt === "string" ? row.expiresAt : null,
     };
   }
   if (row?.status === "expired") {

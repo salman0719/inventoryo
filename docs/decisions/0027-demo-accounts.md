@@ -1,9 +1,10 @@
-# 0027 Admin-created demo accounts with one-day token links
+# 0027 Admin-created demo accounts with token links
 
 - **Date:** 2026-12-24
 - **Status:** Accepted and implemented.
 - **Relates to:** `0017-demo-seeding-cli.md` (one seeding implementation),
-  `db/migrations/0045_demo_accounts.sql`, `src/proxy.ts`,
+  `db/migrations/0045_demo_accounts.sql`, `0046_demo_link_expiry.sql`,
+  `0047_demo_never_expires.sql`, `src/proxy.ts`,
   `src/app/admin/demos/`, `src/app/demo/`.
 
 ## Context
@@ -30,12 +31,19 @@ account or delete the account completely.
   `private.seed_demo_payload` helper, so a new demo account and a
   `reset_demo_business` cannot drift (0017 DR6).
 
-- **DR2 — One live link per account, one-day expiry, hash only.**
+- **DR2 — One live link per account, chosen expiry (30-day ceiling), hash only.**
   The link is 32 random bytes in base64url. Only its SHA-256 is stored in
   `demo_accounts.token_hash`; the raw token is shown once in the admin panel.
   Minting a new link overwrites the hash and expiry, so the previous link stops
-  working at once. The expiry ceiling is 24 hours, enforced in the database as
-  well as in the app. An expired link leaves the account and its data in place.
+  working at once. The admin sets the expiry in the create and replace forms as
+  a date and time read as UTC; an empty field keeps the default of 24 hours.
+  Amended by `0046_demo_link_expiry.sql`: the expiry must be in the future and
+  at most 30 days from now, enforced in the database as well as in the app
+  (originally a ceiling of 24 hours). A ticked "Never expires" box stores a
+  live link with a null `token_expires_at` (amended by
+  `0047_demo_never_expires.sql`); that link stays usable until the admin
+  replaces it or deletes the account, and its cookie is a session cookie. An
+  expired link leaves the account and its data in place.
 
 - **DR3 — Token link sets a cookie; the proxy resolves it as the identity.**
   `/demo/<token>` (a route handler reachable without a session) checks the hash
@@ -74,7 +82,9 @@ account or delete the account completely.
 ## Consequences
 
 - A demo link is a bearer credential: whoever holds it can open the demo until it
-  expires, is replaced, or the account is deleted. Share it like a password.
+  expires, is replaced, or the account is deleted. A link set to never expire
+  is a standing credential until it is replaced or the account is deleted.
+  Share it like a password.
 - The token is exchanged for a cookie, so a client that does not keep cookies
   (most crawlers, plain scripts) can open the token URL but cannot browse further:
   its next request has no cookie and lands on `/sign-in`. This is intended for
@@ -83,5 +93,5 @@ account or delete the account completely.
   have no `signup_requests` row, so they never enter the review queue.
 - The proxy pays one indexed database lookup per request that carries a demo
   cookie, and no Supabase call for that request.
-- `0045` must be applied to hosted before the admin screen works there; the
-  database tests for it run in `npm run test:db`.
+- `0045`, `0046` and `0047` must be applied to hosted before the admin screen
+  works there; the database tests for it run in `npm run test:db`.

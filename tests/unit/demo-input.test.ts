@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEMO_MAX_TTL_DAYS,
   DEMO_TTL_HOURS,
   demoAccountRefSchema,
   demoCreateSchema,
@@ -7,8 +8,10 @@ import {
   demoExpiry,
   demoPath,
   demoTokenSchema,
+  formatDemoExpiryInput,
   hashDemoToken,
   newDemoToken,
+  parseDemoExpiryInput,
 } from "@/lib/demo-input";
 
 describe("demo tokens", () => {
@@ -43,6 +46,68 @@ describe("demo tokens", () => {
     expect(demoPath(token)).toBe(`/demo/${token}`);
     expect(DEMO_TTL_HOURS).toBe(24);
     expect(expiry.toISOString()).toBe("2026-12-25T00:00:00.000Z");
+  });
+});
+
+describe("the manual link expiry", () => {
+  const now = new Date("2026-12-24T00:00:00.000Z");
+
+  it("formats and reads a UTC datetime-local value", () => {
+    expect(formatDemoExpiryInput(new Date("2026-12-26T14:30:00.000Z"))).toBe(
+      "2026-12-26T14:30",
+    );
+    const parsed = parseDemoExpiryInput("2026-12-26T14:30", now);
+    expect(parsed).toEqual({
+      ok: true,
+      expiresAt: new Date("2026-12-26T14:30:00.000Z"),
+    });
+  });
+
+  it("falls back to one day from now when the field is empty", () => {
+    for (const value of [null, undefined, "", "   "]) {
+      expect(parseDemoExpiryInput(value, now)).toEqual({
+        ok: true,
+        expiresAt: new Date("2026-12-25T00:00:00.000Z"),
+      });
+    }
+  });
+
+  it("returns no expiry when Never expires is ticked, and ignores the date field", () => {
+    for (const flag of ["on", "true", true]) {
+      expect(parseDemoExpiryInput("2026-12-26T14:30", now, flag)).toEqual({
+        ok: true,
+        expiresAt: null,
+      });
+      expect(parseDemoExpiryInput("not a date", now, flag)).toEqual({
+        ok: true,
+        expiresAt: null,
+      });
+    }
+    for (const flag of [null, undefined, "", "off", false]) {
+      expect(parseDemoExpiryInput("2026-12-26T14:30", now, flag)).toEqual({
+        ok: true,
+        expiresAt: new Date("2026-12-26T14:30:00.000Z"),
+      });
+    }
+  });
+
+  it("refuses a past time, a malformed value and more than 30 days", () => {
+    expect(parseDemoExpiryInput("2026-12-23T23:59", now)).toMatchObject({
+      ok: false,
+    });
+    expect(parseDemoExpiryInput("2026-12-24T00:00", now)).toMatchObject({
+      ok: false,
+    });
+    expect(parseDemoExpiryInput("tomorrow", now)).toMatchObject({
+      ok: false,
+    });
+    expect(DEMO_MAX_TTL_DAYS).toBe(30);
+    expect(parseDemoExpiryInput("2027-01-23T00:01", now)).toMatchObject({
+      ok: false,
+    });
+    expect(parseDemoExpiryInput("2027-01-23T00:00", now)).toMatchObject({
+      ok: true,
+    });
   });
 });
 

@@ -323,6 +323,20 @@
       "when": 1798348800000,
       "tag": "0045_demo_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1798435200000,
+      "tag": "0046_demo_link_expiry",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798521600000,
+      "tag": "0047_demo_never_expires",
+      "breakpoints": true
     }
   ]
 }

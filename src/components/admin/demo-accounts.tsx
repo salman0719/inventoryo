@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { type ReactNode, useActionState, useEffect, useState } from "react";
 import {
   createDemoAccountAction,
   createDemoTokenAction,
@@ -10,7 +10,8 @@ import {
   type DemoTokenState,
 } from "@/app/admin/demos/actions";
 import { Button } from "@/components/ui/button";
-import { Input, Select, labelClass } from "@/components/ui/field";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input, Select, hintClass, labelClass } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
 import {
   DEMO_DATASET_LABELS,
@@ -64,11 +65,12 @@ function CreateDemoForm() {
         <h2 className="text-[13px] font-semibold">Create a demo account</h2>
         <p className="mt-0.5 max-w-[80ch] text-[11.5px] text-ink-muted">
           Opens a new business with the bundled demo catalogue, suppliers and
-          sample orders. The link is shown once after you create it.
+          sample orders. The link is shown once after you create it. It expires
+          after 24 hours unless you set another time or tick Never expires.
         </p>
       </div>
 
-      <form action={action} className="flex flex-wrap items-end gap-2">
+      <form action={action} className="flex flex-wrap items-start gap-2">
         <label className="flex min-w-[220px] flex-1 flex-col gap-1">
           <span className={labelClass}>Business name</span>
           <Input
@@ -93,14 +95,17 @@ function CreateDemoForm() {
             ))}
           </Select>
         </label>
-        <Button
-          type="submit"
-          variant="primary"
-          pending={pending}
-          pendingLabel="Creating…"
-        >
-          Create demo account
-        </Button>
+        <ExpiryField />
+        <FieldAligned>
+          <Button
+            type="submit"
+            variant="primary"
+            pending={pending}
+            pendingLabel="Creating…"
+          >
+            Create demo account
+          </Button>
+        </FieldAligned>
       </form>
 
       {state.error ? (
@@ -112,7 +117,7 @@ function CreateDemoForm() {
       {state.url ? (
         <LinkResult
           url={state.url}
-          note={`For ${state.businessName ?? "the new demo"}. Expires ${formatDateTime(state.expiresAt)}.`}
+          note={`For ${state.businessName ?? "the new demo"}. ${expiryNote(state.expiresAt)}.`}
         />
       ) : null}
     </section>
@@ -155,33 +160,40 @@ function DemoAccountRow({ account }: { account: DemoAccount }) {
         >
           {account.linkActive && account.linkExpiresAt
             ? `Link active until ${formatDateTime(account.linkExpiresAt)}`
-            : account.linkExpiresAt
-              ? `Link expired ${formatDateTime(account.linkExpiresAt)}`
-              : "No link yet"}
+            : account.linkActive
+              ? "Link never expires"
+              : account.linkExpiresAt
+                ? `Link expired ${formatDateTime(account.linkExpiresAt)}`
+                : "No link yet"}
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <form action={tokenAction}>
+      <div className="flex flex-wrap items-start gap-2">
+        <form action={tokenAction} className="flex flex-wrap items-start gap-2">
           <input type="hidden" name="accountId" value={account.userId} />
-          <Button
-            type="submit"
-            size="sm"
-            variant="secondary"
-            pending={tokenPending}
-            pendingLabel="Making link…"
-          >
-            {account.linkActive ? "Replace link" : "Create new link"}
-          </Button>
+          <ExpiryField />
+          <FieldAligned>
+            <Button
+              type="submit"
+              size="sm"
+              variant="secondary"
+              pending={tokenPending}
+              pendingLabel="Making link…"
+            >
+              {account.linkActive ? "Replace link" : "Create new link"}
+            </Button>
+          </FieldAligned>
         </form>
-        <Button
-          type="button"
-          size="sm"
-          variant="danger"
-          onClick={() => setConfirming(true)}
-        >
-          Delete account…
-        </Button>
+        <FieldAligned>
+          <Button
+            type="button"
+            size="sm"
+            variant="danger"
+            onClick={() => setConfirming(true)}
+          >
+            Delete account…
+          </Button>
+        </FieldAligned>
       </div>
 
       {tokenState.error ? (
@@ -193,7 +205,7 @@ function DemoAccountRow({ account }: { account: DemoAccount }) {
       {tokenState.url ? (
         <LinkResult
           url={tokenState.url}
-          note={`Expires ${formatDateTime(tokenState.expiresAt)}. Any previous link stopped working.`}
+          note={`${expiryNote(tokenState.expiresAt)}. Any previous link stopped working.`}
         />
       ) : null}
 
@@ -227,6 +239,45 @@ function DemoAccountRow({ account }: { account: DemoAccount }) {
         </div>
       ) : null}
     </li>
+  );
+}
+
+/**
+ * Keep a button level with the inputs when sibling fields have notes below them.
+ * The empty span reserves the same label line the fields put above their control,
+ * so every control in the row starts at the same height.
+ */
+function FieldAligned({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span aria-hidden="true" className={`${labelClass} invisible`}>
+        &nbsp;
+      </span>
+      {children}
+    </div>
+  );
+}
+
+function ExpiryField() {
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1">
+        <span className={labelClass}>Link expires (UTC)</span>
+        <Input
+          type="datetime-local"
+          name="expiresAt"
+          className="min-[600px]:w-auto"
+        />
+      </label>
+      <label className="flex items-center gap-1.5 text-[11.5px] text-ink-muted">
+        <Checkbox name="neverExpires" />
+        Never expires
+      </label>
+      <span className={hintClass}>
+        Leave empty for 24 hours, or tick Never expires. Otherwise up to 30
+        days.
+      </span>
+    </div>
   );
 }
 
@@ -271,6 +322,11 @@ function formatDay(iso: string): string {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+function expiryNote(iso: string | null | undefined): string {
+  if (iso === null) return "Never expires";
+  return `Expires ${formatDateTime(iso)}`;
 }
 
 function formatDateTime(iso: string | undefined): string {

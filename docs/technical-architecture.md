@@ -48,8 +48,10 @@ Do not create a custom authentication system. Do not add Better Auth alongside S
 
 ### Demo access links
 
-Platform-admin-created demo accounts open through a one-day token link instead
-of sign-in (`docs/decisions/0027-demo-accounts.md`). `/demo/<token>` exchanges a
+Platform-admin-created demo accounts open through a token link with a chosen
+expiry (default one day, at most 30 days, or no expiry when chosen) instead of
+sign-in
+(`docs/decisions/0027-demo-accounts.md`). `/demo/<token>` exchanges a
 live token for an httpOnly cookie; `src/proxy.ts` resolves that cookie through
 `private.demo_access_session` as `app_user` and forwards the demo user's id and
 email headers like a verified Supabase session. A live demo cookie takes

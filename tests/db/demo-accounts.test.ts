@@ -148,12 +148,12 @@ type CreatedDemo = {
   businessName: string;
   email: string;
   dataset: string;
-  expiresAt: string;
+  expiresAt: string | null;
 };
 
 async function createDemo(
   label: string,
-  options: { dataset?: string; expiry?: string } = {},
+  options: { dataset?: string; expiry?: string | null } = {},
 ): Promise<{ account: CreatedDemo; tokenHash: string }> {
   const tokenHash = hash(label);
   const account = await asAdminCommitted(async (client) => {
@@ -166,7 +166,7 @@ async function createDemo(
         options.dataset ?? "cafe",
         JSON.stringify(PAYLOAD),
         tokenHash,
-        options.expiry ?? "1 day",
+        options.expiry === undefined ? "1 day" : options.expiry,
       ],
     );
     return result.rows[0]?.account;
@@ -181,10 +181,16 @@ async function demoSession(tokenHash: string): Promise<{
   status: string;
   userId?: string;
   email?: string;
+  expiresAt?: string | null;
 }> {
   return asVisitor(async (client) => {
     const result = await client.query<{
-      session: { status: string; userId?: string; email?: string };
+      session: {
+        status: string;
+        userId?: string;
+        email?: string;
+        expiresAt?: string | null;
+      };
     }>("select private.demo_access_session($1) as session", [tokenHash]);
     return result.rows[0]?.session ?? { status: "invalid" };
   });
@@ -320,7 +326,7 @@ describe("creating a demo account", () => {
         ["cafe", JSON.stringify(PAYLOAD), "not-a-hash", "1 day"],
         "22023",
       ],
-      ["Demo", ["cafe", JSON.stringify(PAYLOAD), hashOk, "2 days"], "22023"],
+      ["Demo", ["cafe", JSON.stringify(PAYLOAD), hashOk, "31 days"], "22023"],
       ["Demo", ["cafe", JSON.stringify(PAYLOAD), hashOk, "-1 hour"], "22023"],
     ];
 
@@ -336,6 +342,26 @@ describe("creating a demo account", () => {
     }
   });
 
+  it("accepts a chosen expiry within 30 days and stores it", async () => {
+    const { account } = await createDemo("manual-expiry", {
+      expiry: "3 days",
+    });
+    const row = await pool.query<{ token_expires_at: Date }>(
+      "select token_expires_at from demo_accounts where user_id = $1",
+      [account.userId],
+    );
+    expect(account.expiresAt).not.toBeNull();
+    const expiresAt = new Date(account.expiresAt ?? "");
+    const created = row.rows[0]?.token_expires_at;
+    expect(created).toBeInstanceOf(Date);
+    expect(Math.abs(created!.getTime() - expiresAt.getTime())).toBeLessThan(
+      1000,
+    );
+    const days = (expiresAt.getTime() - Date.now()) / 86_400_000;
+    expect(days).toBeGreaterThan(2.9);
+    expect(days).toBeLessThan(3.1);
+  });
+
   it("refuses a signed-in account that is not an admin, and no session", async () => {
     for (const userId of [ids.stranger, null]) {
       await expect(
@@ -347,6 +373,49 @@ describe("creating a demo account", () => {
         ),
       ).rejects.toMatchObject({ code: "42501" });
     }
+  });
+
+  it("creates a link that never expires and keeps it live", async () => {
+    const { account, tokenHash } = await createDemo("never-expires", {
+      expiry: null,
+    });
+    expect(account.expiresAt).toBeNull();
+
+    const row = await pool.query<{ token_expires_at: Date | null }>(
+      "select token_expires_at from demo_accounts where user_id = $1",
+      [account.userId],
+    );
+    expect(row.rows[0]?.token_expires_at).toBeNull();
+
+    const session = await demoSession(tokenHash);
+    expect(session).toMatchObject({
+      status: "active",
+      userId: account.userId,
+      email: account.email,
+      expiresAt: null,
+    });
+
+    const listed = await asUser(ids.admin, async (client) => {
+      const result = await client.query<Record<string, unknown>>(
+        "select * from private.list_demo_accounts()",
+      );
+      return result.rows.find((entry) => entry.user_id === account.userId);
+    });
+    expect(listed).toMatchObject({
+      link_active: true,
+      link_expires_at: null,
+    });
+
+    const newHash = hash("never-expires-replaced");
+    await asAdminCommitted((client) =>
+      client.query("select private.create_demo_token($1, $2, null)", [
+        account.userId,
+        newHash,
+      ]),
+    );
+    expect((await demoSession(tokenHash)).status).toBe("invalid");
+    const replaced = await demoSession(newHash);
+    expect(replaced).toMatchObject({ status: "active", expiresAt: null });
   });
 });
 
@@ -402,7 +471,7 @@ describe("the demo link and session check", () => {
     await expect(
       asUser(ids.admin, (client) =>
         client.query(
-          `select private.create_demo_token($1, $2, now() + interval '2 days')`,
+          `select private.create_demo_token($1, $2, now() + interval '31 days')`,
           [account.userId, hash("too-long")],
         ),
       ),

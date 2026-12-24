@@ -18,8 +18,8 @@ The app is **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
   awaiting-approval screen, a platform-admin panel (registrations, accounts,
   businesses, demo accounts), three business roles (owner, staff, viewer) with
   money owner-only, team management, single-address invite links with a join
-  page, and demo accounts opened by a one-day token link instead of sign-in
-  (create, replace link, delete account; decisions 0027).
+  page, and demo accounts opened by a token link with a chosen expiry or no expiry instead of
+  sign-in (create, replace link, delete account; decisions 0027).
 - **Catalogue.** Products and categories, archive and restore, suppliers with
   multiple suppliers and prices per product, product labels, barcode and QR
   scanning, and CSV/XLSX import of products and suppliers with preview and
