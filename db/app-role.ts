@@ -85,6 +85,21 @@ async function main(): Promise<void> {
       );
     }
 
+    // Demo link sessions: the proxy resolves a demo token cookie as this role with
+    // no `set role`, so it needs the one execute grant on `demo_access_session`.
+    const demo = await owner.query<{ fn: string | null }>(
+      "select to_regprocedure('private.demo_access_session(text)') as fn",
+    );
+    if (demo.rows[0]?.fn) {
+      await owner.query(`grant usage on schema private to ${ROLE}`);
+      await owner.query(
+        `grant execute on function private.demo_access_session(text) to ${ROLE}`,
+      );
+      console.log(
+        "app-role: granted the demo session read to the request role",
+      );
+    }
+
     const check = await owner.query<{
       rolbypassrls: boolean;
       rolsuper: boolean;
