@@ -67,6 +67,12 @@ export default async function AdminLayout({
             >
               Businesses
             </Link>
+            <Link
+              href="/admin/demos"
+              className="control inline-flex items-center text-ink-muted hover:text-accent"
+            >
+              Demo accounts
+            </Link>
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
