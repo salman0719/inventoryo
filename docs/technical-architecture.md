@@ -46,6 +46,17 @@ Supabase plan and per-customer configuration. Both are deferred (decision 0012, 
 
 Do not create a custom authentication system. Do not add Better Auth alongside Supabase Auth.
 
+### Demo access links
+
+Platform-admin-created demo accounts open through a one-day token link instead
+of sign-in (`docs/decisions/0027-demo-accounts.md`). `/demo/<token>` exchanges a
+live token for an httpOnly cookie; `src/proxy.ts` resolves that cookie through
+`private.demo_access_session` as `app_user` and forwards the demo user's id and
+email headers like a verified Supabase session. A live demo cookie takes
+precedence over a Supabase session in the same browser, the cookie expires with
+the link, and sign-out clears it. This is the only custom session path and it
+applies to demo accounts alone.
+
 ### Where the session is verified
 
 `src/proxy.ts` verifies the access token once per request — locally against the
