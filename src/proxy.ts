@@ -18,10 +18,14 @@ import {
 function withHeaders(
   response: NextResponse,
   clearDemoCookie = false,
+  noIndex = false,
 ): NextResponse {
   for (const [name, value] of Object.entries(APP_SECURITY_HEADERS)) {
     response.headers.set(name, value);
   }
+  // Demo tokens and demo sessions are private previews: no crawler should
+  // index a token URL or any page rendered for a demo account (decision 0027).
+  if (noIndex) response.headers.set("X-Robots-Tag", "noindex, nofollow");
   // A dead demo cookie is cleared so every later request does not pay for a
   // lookup that can only fail. Guarded because the unit tests replace
   // NextResponse with plain objects that carry no cookie store.
@@ -165,6 +169,7 @@ export async function proxy(request: NextRequest) {
   const isDemo = pathname === "/demo" || pathname.startsWith("/demo/");
   const isSignedOutPage =
     isSignIn || isRegister || isConfirm || isInvite || isJoin || isDemo;
+  const noIndex = demoActive || demoExpired || isDemo;
 
   if (!user && !isSignedOutPage) {
     const url = request.nextUrl.clone();
@@ -176,7 +181,7 @@ export async function proxy(request: NextRequest) {
       if (pathname !== "/")
         url.searchParams.set("next", `${pathname}${search}`);
     }
-    return withHeaders(NextResponse.redirect(url), clearDemoCookie);
+    return withHeaders(NextResponse.redirect(url), clearDemoCookie, noIndex);
   }
 
   // Already signed in: neither form has anything to do. `/auth/confirm` is left
@@ -185,7 +190,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.search = "";
-    return withHeaders(NextResponse.redirect(url), clearDemoCookie);
+    return withHeaders(NextResponse.redirect(url), clearDemoCookie, noIndex);
   }
 
   // Already signed in: the join form has nothing to do, and the link is where the
@@ -196,14 +201,14 @@ export async function proxy(request: NextRequest) {
       ? `/invite/${pathname.slice("/join/".length)}`
       : "/";
     url.search = "";
-    return withHeaders(NextResponse.redirect(url), clearDemoCookie);
+    return withHeaders(NextResponse.redirect(url), clearDemoCookie, noIndex);
   }
 
   const response = NextResponse.next({ request });
   for (const { name, value, options } of pendingCookies) {
     response.cookies.set(name, value, options);
   }
-  return withHeaders(response, clearDemoCookie);
+  return withHeaders(response, clearDemoCookie, noIndex);
 }
 
 export const config = {

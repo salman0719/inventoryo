@@ -248,6 +248,36 @@ describe("demo token access", () => {
     expect(mocks.redirect).not.toHaveBeenCalled();
     expect(mocks.next).toHaveBeenCalledTimes(2);
   });
+
+  it("marks the token path and every demo-session page noindex", async () => {
+    mocks.getClaims.mockResolvedValue({ data: null, error: null });
+    mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+
+    const link = (await proxy(requestFor(`/demo/${DEMO_TOKEN}`))) as Response;
+    expect(link.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+
+    mocks.getDemoSession.mockResolvedValue({
+      status: "active",
+      userId: USER_ID,
+      email: null,
+      expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    });
+    const page = (await proxy(
+      requestFor("/products", {}, { inventoryo_demo: DEMO_TOKEN }),
+    )) as Response;
+    expect(page.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+
+  it("keeps ordinary signed-in pages indexable", async () => {
+    mocks.getClaims.mockResolvedValue({
+      data: { claims: { sub: USER_ID } },
+      error: null,
+    });
+
+    const response = (await proxy(requestFor("/products"))) as Response;
+
+    expect(response.headers.get("x-robots-tag")).toBeNull();
+  });
 });
 
 describe("the app-wide headers on every response", () => {

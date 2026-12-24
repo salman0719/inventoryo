@@ -46,8 +46,12 @@ account or delete the account completely.
   and email headers, exactly like a Supabase session. A live demo cookie takes
   precedence over a Supabase session in the same browser; signing out clears
   both cookies. An expired demo cookie is cleared and lands on `/demo/expired`.
-  The token page is `noindex`, the app sends `Referrer-Policy: no-referrer`, and
-  the redirect removes the token from the address bar. This is a deliberate,
+  `robots.txt` disallows `/demo/`, every demo-path and demo-session response
+  sends `X-Robots-Tag: noindex, nofollow` (the token exchange and the proxy set
+  it; the expired page also has `robots: noindex` metadata), the app sends
+  `Referrer-Policy: no-referrer`, and the redirect removes the token from the
+  address bar. A crawler without a cookie jar therefore ends at `/sign-in`
+  after the redirect and sees no demo page. This is a deliberate,
   narrow exception to the "no custom authentication system" rule (decision
   0005): it applies only to platform-admin-created demo accounts and does not
   change sign-in for any other account.
@@ -71,6 +75,10 @@ account or delete the account completely.
 
 - A demo link is a bearer credential: whoever holds it can open the demo until it
   expires, is replaced, or the account is deleted. Share it like a password.
+- The token is exchanged for a cookie, so a client that does not keep cookies
+  (most crawlers, plain scripts) can open the token URL but cannot browse further:
+  its next request has no cookie and lands on `/sign-in`. This is intended for
+  crawlers; a real visitor needs a browser that accepts first-party cookies.
 - Demo accounts appear in the normal admin lists (Accounts, Businesses) and
   have no `signup_requests` row, so they never enter the review queue.
 - The proxy pays one indexed database lookup per request that carries a demo

@@ -29,6 +29,7 @@ export async function GET(
 
   const response = NextResponse.redirect(target);
   response.headers.set("Cache-Control", "no-store");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
   response.cookies.set(DEMO_COOKIE, parsed.data, {
     httpOnly: true,
     sameSite: "lax",
@@ -45,5 +46,6 @@ function unavailable(request: NextRequest): NextResponse {
   target.search = "";
   const response = NextResponse.redirect(target);
   response.headers.set("Cache-Control", "no-store");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
 }
