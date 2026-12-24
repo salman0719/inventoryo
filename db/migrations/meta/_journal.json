@@ -316,6 +316,13 @@
       "when": 1798262400000,
       "tag": "0044_line_and_delivery_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1798348800000,
+      "tag": "0045_demo_accounts",
+      "breakpoints": true
     }
   ]
 }
