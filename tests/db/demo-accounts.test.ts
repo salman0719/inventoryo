@@ -107,6 +107,28 @@ async function asUser<T>(
   }
 }
 
+/** Run an admin write and commit it, so later connections can see the result. */
+async function asAdminCommitted<T>(
+  fn: (client: PoolClient) => Promise<T>,
+): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    await client.query("set local role authenticated");
+    await client.query("select set_config('request.jwt.claims', $1, true)", [
+      JSON.stringify({ sub: ids.admin }),
+    ]);
+    const result = await fn(client);
+    await client.query("commit");
+    return result;
+  } catch (error) {
+    await client.query("rollback").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 async function asVisitor<T>(
   fn: (client: PoolClient) => Promise<T>,
 ): Promise<T> {
@@ -134,7 +156,7 @@ async function createDemo(
   options: { dataset?: string; expiry?: string } = {},
 ): Promise<{ account: CreatedDemo; tokenHash: string }> {
   const tokenHash = hash(label);
-  const account = await asUser(ids.admin, async (client) => {
+  const account = await asAdminCommitted(async (client) => {
     const result = await client.query<{ account: CreatedDemo }>(
       `select private.create_demo_account(
          $1, $2, $3::jsonb, $4, now() + $5::interval
@@ -286,7 +308,7 @@ describe("creating a demo account", () => {
   it("refuses a name, dataset, hash or expiry outside the rules", async () => {
     const hashOk = hash("bad-input");
     const attempts: [string, unknown[], string][] = [
-      ["'x'", ["cafe", JSON.stringify(PAYLOAD), hashOk, "1 day"], "22023"],
+      ["x", ["cafe", JSON.stringify(PAYLOAD), hashOk, "1 day"], "22023"],
       [
         "a".repeat(81),
         ["cafe", JSON.stringify(PAYLOAD), hashOk, "1 day"],
@@ -367,7 +389,7 @@ describe("the demo link and session check", () => {
     const { account, tokenHash: oldHash } = await createDemo("rotated");
     const newHash = hash("rotated-new");
 
-    await asUser(ids.admin, (client) =>
+    await asAdminCommitted((client) =>
       client.query(
         `select private.create_demo_token($1, $2, now() + interval '1 day')`,
         [account.userId, newHash],
@@ -448,7 +470,7 @@ describe("deleting a demo account", () => {
   it("removes the data, the business, the demo row and the auth user", async () => {
     const { account, tokenHash } = await createDemo("deleted");
 
-    const deleted = await asUser(ids.admin, async (client) => {
+    const deleted = await asAdminCommitted(async (client) => {
       const result = await client.query<{ deleted: unknown }>(
         "select private.delete_demo_account($1) as deleted",
         [account.userId],
