@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { BUSINESS_COOKIE } from "@/lib/active-business";
 import { listBusinesses } from "@/lib/businesses";
+import { DEMO_COOKIE } from "@/lib/demo-input";
 import { getSessionUser } from "@/lib/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -40,5 +41,9 @@ export async function selectBusiness(businessId: string): Promise<void> {
 export async function signOut(): Promise<void> {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
+  // A demo access cookie is a session too; signing out must end it as well, or
+  // the browser would land on the sign-in page only to be sent back into the demo.
+  const store = await cookies();
+  store.set(DEMO_COOKIE, "", { path: "/", maxAge: 0 });
   redirect("/sign-in");
 }

@@ -12,6 +12,7 @@ import type { NextRequest } from "next/server";
 const mocks = vi.hoisted(() => ({
   getClaims: vi.fn(),
   getUser: vi.fn(),
+  getDemoSession: vi.fn(),
   next: vi.fn(),
   redirect: vi.fn(),
   setCookie: vi.fn(),
@@ -38,22 +39,32 @@ vi.mock("next/server", () => ({
   },
 }));
 
+vi.mock("@/lib/demo-access", () => ({
+  getDemoSession: mocks.getDemoSession,
+}));
+
 const { proxy } = await import("@/proxy");
 
 const USER_ID = "33333333-3333-4333-8333-333333333333";
 const OTHER_ID = "44444444-4444-4444-8444-444444444444";
 
 /** A request with the three things the proxy touches: URL, headers, cookies. */
-function requestFor(pathname: string, headers: Record<string, string> = {}) {
+function requestFor(
+  pathname: string,
+  headers: Record<string, string> = {},
+  cookies: Record<string, string> = {},
+) {
   function nextUrlFor(href: string) {
     const url = new URL(href);
     return Object.assign(url, { clone: () => nextUrlFor(href) });
   }
 
+  const jar = Object.entries(cookies).map(([name, value]) => ({ name, value }));
+
   return {
     nextUrl: nextUrlFor(`http://localhost:3000${pathname}`),
     headers: new Headers(headers),
-    cookies: { getAll: () => [], set: mocks.requestCookieSet },
+    cookies: { getAll: () => jar, set: mocks.requestCookieSet },
   } as unknown as NextRequest;
 }
 
@@ -67,6 +78,7 @@ beforeEach(() => {
   for (const fn of [
     mocks.getClaims,
     mocks.getUser,
+    mocks.getDemoSession,
     mocks.next,
     mocks.redirect,
     mocks.setCookie,
@@ -74,6 +86,7 @@ beforeEach(() => {
   ]) {
     fn.mockReset();
   }
+  mocks.getDemoSession.mockResolvedValue({ status: "invalid" });
   mocks.cookiesAdapter = undefined;
   mocks.next.mockImplementation(() => ({
     kind: "next",
@@ -165,6 +178,75 @@ describe("the proxy session check", () => {
     const url = mocks.redirect.mock.calls[0]?.[0] as URL;
     expect(url.pathname).toBe("/sign-in");
     expect(url.searchParams.get("next")).toBe("/products?page=2");
+  });
+});
+
+describe("demo token access", () => {
+  const DEMO_TOKEN = "a".repeat(43);
+
+  it("uses a live demo cookie as the identity and never asks Supabase", async () => {
+    mocks.getDemoSession.mockResolvedValue({
+      status: "active",
+      userId: USER_ID,
+      email: "demo-abc@demo.inventoryo.invalid",
+      expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    });
+
+    await proxy(requestFor("/products", {}, { inventoryo_demo: DEMO_TOKEN }));
+
+    expect(mocks.getDemoSession).toHaveBeenCalledWith(DEMO_TOKEN);
+    expect(mocks.getClaims).not.toHaveBeenCalled();
+    expect(mocks.getUser).not.toHaveBeenCalled();
+    expect(mocks.redirect).not.toHaveBeenCalled();
+    expect(mocks.next).toHaveBeenCalledTimes(1);
+    const forwarded = lastNextInit().request.headers;
+    expect(forwarded.get("x-verified-user-id")).toBe(USER_ID);
+    expect(forwarded.get("x-verified-user-email")).toBe(
+      encodeURIComponent("demo-abc@demo.inventoryo.invalid"),
+    );
+  });
+
+  it("sends a demo session away from sign-in like any signed-in session", async () => {
+    mocks.getDemoSession.mockResolvedValue({
+      status: "active",
+      userId: USER_ID,
+      email: null,
+      expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    });
+
+    await proxy(requestFor("/sign-in", {}, { inventoryo_demo: DEMO_TOKEN }));
+
+    expect(mocks.redirect).toHaveBeenCalledTimes(1);
+    expect((mocks.redirect.mock.calls[0]?.[0] as URL).pathname).toBe("/");
+  });
+
+  it("sends an expired demo cookie to the expired page, not to sign-in", async () => {
+    mocks.getDemoSession.mockResolvedValue({
+      status: "expired",
+      expiresAt: new Date(Date.now() - 1000).toISOString(),
+    });
+    mocks.getClaims.mockResolvedValue({ data: null, error: null });
+    mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+
+    await proxy(requestFor("/products", {}, { inventoryo_demo: DEMO_TOKEN }));
+
+    expect(mocks.getClaims).toHaveBeenCalledTimes(1);
+    expect(mocks.redirect).toHaveBeenCalledTimes(1);
+    expect((mocks.redirect.mock.calls[0]?.[0] as URL).pathname).toBe(
+      "/demo/expired",
+    );
+    expect(mocks.next).not.toHaveBeenCalled();
+  });
+
+  it("lets a signed-out browser open the demo link and the expired notice", async () => {
+    mocks.getClaims.mockResolvedValue({ data: null, error: null });
+    mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+
+    await proxy(requestFor(`/demo/${DEMO_TOKEN}`));
+    await proxy(requestFor("/demo/expired"));
+
+    expect(mocks.redirect).not.toHaveBeenCalled();
+    expect(mocks.next).toHaveBeenCalledTimes(2);
   });
 });
 

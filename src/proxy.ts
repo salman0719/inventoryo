@@ -1,6 +1,8 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { APP_SECURITY_HEADERS } from "./lib/app-headers";
+import { getDemoSession } from "./lib/demo-access";
+import { DEMO_COOKIE } from "./lib/demo-input";
 import { timed } from "./lib/nav-timing";
 import {
   encodeVerifiedEmail,
@@ -13,9 +15,18 @@ import {
  * bounced request still renders a page, and framing matters most on the screens that
  * ask for a decision. Static files are outside the matcher and do not get them.
  */
-function withHeaders(response: NextResponse): NextResponse {
+function withHeaders(
+  response: NextResponse,
+  clearDemoCookie = false,
+): NextResponse {
   for (const [name, value] of Object.entries(APP_SECURITY_HEADERS)) {
     response.headers.set(name, value);
+  }
+  // A dead demo cookie is cleared so every later request does not pay for a
+  // lookup that can only fail. Guarded because the unit tests replace
+  // NextResponse with plain objects that carry no cookie store.
+  if (clearDemoCookie && typeof response.cookies?.set === "function") {
+    response.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0 });
   }
   return response;
 }
@@ -67,27 +78,58 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  // Local verification first. Measured with `NAV_TIMING=1` as `proxy.claims`; if it
-  // ever reports a network-sized number instead of a sub-millisecond one, the SDK
-  // has fallen back to `getUser()` internally and there is no saving to claim.
-  const claims = await timed("proxy.claims", () => supabase.auth.getClaims());
-  const subject = claims.data?.claims?.sub;
-  const claimedEmail = claims.data?.claims?.email;
-
-  // Anything that is not a locally verified subject — no cookie, an expired token, a
-  // failed signature, a runtime without WebCrypto — is decided by Supabase itself.
-  // That call is also what refreshes the session and writes the new cookies.
+  // A demo access cookie, when present and live, is the whole identity: demo
+  // accounts have no password, so Supabase Auth is never asked about them. An
+  // expired or replaced cookie falls through to the normal Supabase check and is
+  // cleared, so a stale demo cookie never costs a lookup on later requests.
+  const demoToken =
+    request.cookies.getAll().find((cookie) => cookie.name === DEMO_COOKIE)
+      ?.value ?? null;
+  let demoActive = false;
+  let demoExpired = false;
   let user: { id: string; email: string | null } | null = null;
-  if (typeof subject === "string" && subject !== "") {
-    user = {
-      id: subject,
-      email: typeof claimedEmail === "string" ? claimedEmail : null,
-    };
-  } else {
-    const fallback = await timed("proxy.auth", () => supabase.auth.getUser());
-    user = fallback.data.user
-      ? { id: fallback.data.user.id, email: fallback.data.user.email ?? null }
-      : null;
+
+  if (demoToken !== null) {
+    try {
+      const demo = await getDemoSession(demoToken);
+      if (demo.status === "active") {
+        demoActive = true;
+        user = { id: demo.userId, email: demo.email };
+      } else {
+        demoExpired = demo.status === "expired";
+      }
+    } catch (error) {
+      console.error("proxy: demo session check failed", error);
+    }
+  }
+
+  const clearDemoCookie = demoToken !== null && !demoActive;
+
+  if (!user) {
+    // Local verification first. Measured with `NAV_TIMING=1` as `proxy.claims`; if it
+    // ever reports a network-sized number instead of a sub-millisecond one, the SDK
+    // has fallen back to `getUser()` internally and there is no saving to claim.
+    const claims = await timed("proxy.claims", () => supabase.auth.getClaims());
+    const subject = claims.data?.claims?.sub;
+    const claimedEmail = claims.data?.claims?.email;
+
+    // Anything that is not a locally verified subject — no cookie, an expired token, a
+    // failed signature, a runtime without WebCrypto — is decided by Supabase itself.
+    // That call is also what refreshes the session and writes the new cookies.
+    if (typeof subject === "string" && subject !== "") {
+      user = {
+        id: subject,
+        email: typeof claimedEmail === "string" ? claimedEmail : null,
+      };
+    } else {
+      const fallback = await timed("proxy.auth", () => supabase.auth.getUser());
+      user = fallback.data.user
+        ? {
+            id: fallback.data.user.id,
+            email: fallback.data.user.email ?? null,
+          }
+        : null;
+    }
   }
 
   // The handover. `request.headers` is what `NextResponse.next` forwards, so this is
@@ -118,15 +160,23 @@ export async function proxy(request: NextRequest) {
   // The joiner's account form. It is reachable without a session only: a signed-in
   // visitor joins through the link itself, which is where the claim runs.
   const isJoin = pathname === "/join" || pathname.startsWith("/join/");
+  // A demo link is opened without a session and sets its own cookie. The expired
+  // notice lives under the same prefix so a dead link has somewhere to land.
+  const isDemo = pathname === "/demo" || pathname.startsWith("/demo/");
   const isSignedOutPage =
-    isSignIn || isRegister || isConfirm || isInvite || isJoin;
+    isSignIn || isRegister || isConfirm || isInvite || isJoin || isDemo;
 
   if (!user && !isSignedOutPage) {
     const url = request.nextUrl.clone();
-    url.pathname = "/sign-in";
     url.search = "";
-    if (pathname !== "/") url.searchParams.set("next", `${pathname}${search}`);
-    return withHeaders(NextResponse.redirect(url));
+    if (demoExpired) {
+      url.pathname = "/demo/expired";
+    } else {
+      url.pathname = "/sign-in";
+      if (pathname !== "/")
+        url.searchParams.set("next", `${pathname}${search}`);
+    }
+    return withHeaders(NextResponse.redirect(url), clearDemoCookie);
   }
 
   // Already signed in: neither form has anything to do. `/auth/confirm` is left
@@ -135,7 +185,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.search = "";
-    return withHeaders(NextResponse.redirect(url));
+    return withHeaders(NextResponse.redirect(url), clearDemoCookie);
   }
 
   // Already signed in: the join form has nothing to do, and the link is where the
@@ -146,14 +196,14 @@ export async function proxy(request: NextRequest) {
       ? `/invite/${pathname.slice("/join/".length)}`
       : "/";
     url.search = "";
-    return withHeaders(NextResponse.redirect(url));
+    return withHeaders(NextResponse.redirect(url), clearDemoCookie);
   }
 
   const response = NextResponse.next({ request });
   for (const { name, value, options } of pendingCookies) {
     response.cookies.set(name, value, options);
   }
-  return withHeaders(response);
+  return withHeaders(response, clearDemoCookie);
 }
 
 export const config = {
