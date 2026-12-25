@@ -10,7 +10,7 @@ import { z } from "zod";
  * days ahead or choose that the link never expires. The raw token exists only
  * in the response that mints it and in the cookie the link sets.
  */
-export const DEMO_COOKIE = "inventoryo_demo";
+export const DEMO_COOKIE = "inventyo_demo";
 
 export const DEMO_DATASETS = ["cafe", "retail"] as const;
 

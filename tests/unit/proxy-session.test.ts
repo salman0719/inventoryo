@@ -188,11 +188,11 @@ describe("demo token access", () => {
     mocks.getDemoSession.mockResolvedValue({
       status: "active",
       userId: USER_ID,
-      email: "demo-abc@demo.inventoryo.invalid",
+      email: "demo-abc@demo.inventyo.invalid",
       expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
     });
 
-    await proxy(requestFor("/products", {}, { inventoryo_demo: DEMO_TOKEN }));
+    await proxy(requestFor("/products", {}, { inventyo_demo: DEMO_TOKEN }));
 
     expect(mocks.getDemoSession).toHaveBeenCalledWith(DEMO_TOKEN);
     expect(mocks.getClaims).not.toHaveBeenCalled();
@@ -202,7 +202,7 @@ describe("demo token access", () => {
     const forwarded = lastNextInit().request.headers;
     expect(forwarded.get("x-verified-user-id")).toBe(USER_ID);
     expect(forwarded.get("x-verified-user-email")).toBe(
-      encodeURIComponent("demo-abc@demo.inventoryo.invalid"),
+      encodeURIComponent("demo-abc@demo.inventyo.invalid"),
     );
   });
 
@@ -214,7 +214,7 @@ describe("demo token access", () => {
       expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
     });
 
-    await proxy(requestFor("/sign-in", {}, { inventoryo_demo: DEMO_TOKEN }));
+    await proxy(requestFor("/sign-in", {}, { inventyo_demo: DEMO_TOKEN }));
 
     expect(mocks.redirect).toHaveBeenCalledTimes(1);
     expect((mocks.redirect.mock.calls[0]?.[0] as URL).pathname).toBe("/");
@@ -228,7 +228,7 @@ describe("demo token access", () => {
     mocks.getClaims.mockResolvedValue({ data: null, error: null });
     mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
 
-    await proxy(requestFor("/products", {}, { inventoryo_demo: DEMO_TOKEN }));
+    await proxy(requestFor("/products", {}, { inventyo_demo: DEMO_TOKEN }));
 
     expect(mocks.getClaims).toHaveBeenCalledTimes(1);
     expect(mocks.redirect).toHaveBeenCalledTimes(1);
@@ -263,7 +263,7 @@ describe("demo token access", () => {
       expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
     });
     const page = (await proxy(
-      requestFor("/products", {}, { inventoryo_demo: DEMO_TOKEN }),
+      requestFor("/products", {}, { inventyo_demo: DEMO_TOKEN }),
     )) as Response;
     expect(page.headers.get("x-robots-tag")).toBe("noindex, nofollow");
   });
