@@ -53,6 +53,8 @@
 - **Amended by 0026 (2026-12-22):** the app is inventoryo. The rail's top slot is
   now the 32 px Restock mark tile, and the phone header carries the tile and
   wordmark lockup as the home link.
+- **Amended by 0028 (2026-12-25):** the app name is inventyo. The mark and the
+  placement of the home link are unchanged.
 
 ## DC4 — The More sheet is a real dialog
 

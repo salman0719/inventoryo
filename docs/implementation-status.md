@@ -10,7 +10,8 @@ The app is built and runs on `main`. Phases 0 to 6 are complete and
 Gates A to D are approved. Phase 7 (customer validation, `docs/customer-validation.md`)
 has not started.
 
-The app is **inventoryo** (`docs/decisions/0026-inventoryo-brand.md`).
+The app is **inventyo** (`docs/decisions/0028-inventyo-rename.md`, amending
+`docs/decisions/0026-inventoryo-brand.md`).
 
 ### What is built
 

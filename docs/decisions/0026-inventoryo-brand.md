@@ -1,7 +1,9 @@
 # 0026 The app is inventoryo, and its mark is Restock
 
 - **Date:** 2026-12-22
-- **Status:** Accepted and implemented on `feat/inventoryo-brand`.
+- **Status:** Accepted and implemented on `feat/inventoryo-brand`. Amended by
+  `docs/decisions/0028-inventyo-rename.md` (2026-12-25): the app is inventyo; the
+  mark, colours and placements are unchanged.
 - **Relates to:** `docs/decisions/0009-mobile-navigation.md` (DC3 mark and
   wordmark), `src/components/brand.tsx`, `src/app/layout.tsx`,
   `public/manifest.webmanifest`, `local/brand-inventoryo/` (untracked kit).

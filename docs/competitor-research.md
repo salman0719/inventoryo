@@ -88,7 +88,7 @@ Table stakes across every product reviewed:
 `●` documented · `◐` partial/adjacent · `○` not mentioned in the reviewed page ·
 `NV` not verified.
 
-| Capability                | Square Retail | Lightspeed Retail | Cin7 / Unleashed | AU cafe tools | inventoryo |
+| Capability                | Square Retail | Lightspeed Retail | Cin7 / Unleashed | AU cafe tools | inventyo   |
 | ------------------------- | ------------- | ----------------- | ---------------- | ------------- | ---------- |
 | Products, SKU, cost       | ●             | ●                 | ●                | ●             | ●          |
 | Suppliers                 | ●             | ●                 | ●                | ●             | ●          |
