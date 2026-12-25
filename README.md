@@ -32,7 +32,7 @@ Not built: product image upload, password reset, supplier CSV export, global
 search, SSO and custom SMTP for email. Details and open risks are in
 `docs/known-limitations.md`.
 
-A Vercel stage deployment exists at `https://inventoryo.vercel.app`
+A Vercel stage deployment exists at `https://inventyo.vercel.app`
 (decision 0008). Hosted migration state is not tracked here; check it before a
 hosted demo. Phase 7 (customer validation) has not started.
 

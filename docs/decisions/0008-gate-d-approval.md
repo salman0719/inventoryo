@@ -26,6 +26,7 @@
 
 - Creating one Supabase project on the Free plan in Sydney.
 - Creating one Vercel project linked to `salman0719/inventory-test`, on Hobby.
+  (The GitHub repository was later renamed `salman0719/inventoryo`, then `salman0719/inventyo`.)
 - Applying the four committed migrations to the hosted database.
 - Creating the `app_user` database role and granting it `authenticated`.
 - Creating the private `product-images` bucket and its tenant-scoped policy.
@@ -113,6 +114,11 @@ review and demo checks.
   That origin is `APP_URL` in Vercel and the Supabase Auth Site URL.
 - Moved on 2026-12-22: the Vercel project and origin are now `inventoryo` at
   `https://inventoryo.vercel.app`. The old domain is disconnected and returns 404. `APP_URL` in Vercel and the Supabase Auth Site URL use the new origin.
+- Moved on 2026-12-25: the GitHub repository is `salman0719/inventyo`, and the
+  new origin `https://inventyo.vercel.app` was added to the Vercel project. `APP_URL`
+  in Vercel and the Supabase Auth Site URL and redirect allowlist must use it.
+  The old origin `https://inventoryo.vercel.app` is deleted after `main` is pushed
+  and the new deployment is verified.
 - Verified: `/` returns 200 `text/html` with the tenant shell; Supabase
   `/auth/v1/health` and `/auth/v1/settings` return 200 with the publishable key
   (email provider enabled, signups allowed); no deployment protection.
