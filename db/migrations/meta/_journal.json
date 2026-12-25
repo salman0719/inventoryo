@@ -337,6 +337,13 @@
       "when": 1798521600000,
       "tag": "0047_demo_never_expires",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798608000000,
+      "tag": "0048_demo_email_domain",
+      "breakpoints": true
     }
   ]
 }

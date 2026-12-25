@@ -237,7 +237,7 @@ describe("creating a demo account", () => {
     expect(account.businessName).toBe("Demo created Cafe");
     expect(account.dataset).toBe("cafe");
     expect(account.email).toMatch(
-      /^demo-[0-9a-f]{12}@demo\.inventoryo\.invalid$/,
+      /^demo-[0-9a-f]{12}@demo\.inventyo\.invalid$/,
     );
 
     const user = await pool.query<{
