@@ -32,7 +32,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               gone, so it moves into the header and stays the home link. */}
           <Link
             href="/"
-            aria-label="inventoryo home"
+            aria-label="inventyo home"
             className="inline-flex min-h-[44px] items-center min-[600px]:hidden"
           >
             <BrandLogo tile={24} className="text-[17px]" />

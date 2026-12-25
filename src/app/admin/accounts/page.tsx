@@ -9,7 +9,7 @@ import { formatDay, listAccounts } from "@/lib/admin";
 import { parseAdminSearch } from "@/lib/admin-input";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Accounts — Admin — inventoryo" };
+export const metadata: Metadata = { title: "Accounts — Admin — inventyo" };
 type SearchParams = Record<string, string | string[] | undefined>;
 
 const STATUS_LABEL: Record<string, string> = {

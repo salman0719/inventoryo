@@ -9,7 +9,7 @@ import { isPlatformAdmin } from "@/lib/admin";
 import { getSessionUser } from "@/lib/session";
 import { getSignupRequest } from "@/lib/signup";
 
-export const metadata: Metadata = { title: "Awaiting approval — inventoryo" };
+export const metadata: Metadata = { title: "Awaiting approval — inventyo" };
 
 /**
  * The screen a signed-in account sees before a business exists for it.

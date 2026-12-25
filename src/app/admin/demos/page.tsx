@@ -6,7 +6,7 @@ import { listDemoAccounts } from "@/lib/demos";
 import { getSessionUser } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "Demo accounts — Admin — inventoryo",
+  title: "Demo accounts — Admin — inventyo",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;

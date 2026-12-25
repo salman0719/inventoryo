@@ -12,7 +12,7 @@ import { getSessionUser } from "@/lib/session";
 import { JoinForm } from "./join-form";
 
 export const metadata: Metadata = {
-  title: "Join your team — inventoryo",
+  title: "Join your team — inventyo",
   robots: { index: false, follow: false },
 };
 

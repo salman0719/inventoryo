@@ -15,7 +15,7 @@ export function ErrorPanel({ onRetry }: { onRetry: () => void }) {
         This screen could not load
       </p>
       <p className="mx-auto mt-1 max-w-[48ch] text-[12px] text-ink-muted">
-        inventoryo could not read this screen&rsquo;s data. Check that the
+        inventyo could not read this screen&rsquo;s data. Check that the
         database is up and seeded, then try again.
       </p>
       <Button type="button" onClick={onRetry} className="mt-4">

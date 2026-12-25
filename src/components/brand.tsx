@@ -1,5 +1,5 @@
 /**
- * The inventoryo brand: the Restock mark and the lowercase wordmark.
+ * The inventyo brand: the Restock mark and the lowercase wordmark.
  *
  * The mark is the accent tile with two shelf levels and an arrow dropping into the
  * empty slot. Every colour comes from role tokens — accent for the tile,
@@ -93,7 +93,7 @@ export function BrandLogo({
       }`}
     >
       <BrandMark size={tile} className="shrink-0" />
-      <span className="font-bold tracking-[-0.03em]">inventoryo</span>
+      <span className="font-bold tracking-[-0.03em]">inventyo</span>
     </span>
   );
 }

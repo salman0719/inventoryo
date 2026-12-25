@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { joinPath } from "@/lib/invite-input";
 import { RegisterForm } from "./register-form";
 
-export const metadata: Metadata = { title: "Create an account — inventoryo" };
+export const metadata: Metadata = { title: "Create an account — inventyo" };
 
 /**
  * Business registration, and nothing else.

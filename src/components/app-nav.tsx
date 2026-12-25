@@ -218,7 +218,7 @@ export function AppNav() {
         <Link
           href="/"
           className="relative flex h-[52px] shrink-0 items-center justify-center"
-          aria-label="inventoryo home"
+          aria-label="inventyo home"
         >
           <BrandMark size={32} />
           <NavPending />

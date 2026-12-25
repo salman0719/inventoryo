@@ -4,7 +4,7 @@ import { BrandLogo } from "@/components/brand";
 import { PageHeader } from "@/components/page-header";
 import { SignInForm } from "./sign-in-form";
 
-export const metadata: Metadata = { title: "Sign in — inventoryo" };
+export const metadata: Metadata = { title: "Sign in — inventyo" };
 
 export default async function SignInPage({
   searchParams,

@@ -27,7 +27,7 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "inventoryo — inventory",
+  title: "inventyo — inventory",
   manifest: "/manifest.webmanifest",
 };
 

@@ -10,7 +10,7 @@ import { parseRegistrationFilter } from "@/lib/admin-input";
 import { getSessionUser } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "Registrations — Admin — inventoryo",
+  title: "Registrations — Admin — inventyo",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;

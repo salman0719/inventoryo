@@ -12,7 +12,7 @@ import {
 } from "@/lib/admin";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Admin — inventoryo" };
+export const metadata: Metadata = { title: "Admin — inventyo" };
 
 /**
  * The overview answers what a reviewer opens the panel to find out: is anything

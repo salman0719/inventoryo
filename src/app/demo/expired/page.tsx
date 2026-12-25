@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BrandLogo } from "@/components/brand";
 
 export const metadata: Metadata = {
-  title: "Demo link expired — inventoryo",
+  title: "Demo link expired — inventyo",
   robots: { index: false, follow: false },
 };
 

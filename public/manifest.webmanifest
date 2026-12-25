@@ -1,6 +1,6 @@
 {
-  "name": "inventoryo",
-  "short_name": "inventoryo",
+  "name": "inventyo",
+  "short_name": "inventyo",
   "description": "Stock, purchasing and receiving for small businesses.",
   "start_url": "/",
   "display": "standalone",
